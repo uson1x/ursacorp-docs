@@ -4,30 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Worklog Pivot — Documentation</title>
-<meta name="description" content="How Worklog Pivot works, how to open it in a Jira project, CSV export, and how to verify it.">
+<meta name="description" content="Build cross-project Jira worklog reports with project selection or custom JQL. Group hours by project or epic, check weekly totals and export CSV.">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <p class="crumb"><a href="/">URSACORP Apps</a> / Worklog Pivot</p>
 <h1>Worklog Pivot</h1>
-<p class="lede">A Jira project page that turns logged time into a pivot table: authors down the
-side, epics across the top, weekly detail, and CSV export.</p>
+<p class="lede">See how many hours each person logged across Jira projects. Select projects or use
+custom JQL, compare hours by project or epic, and export the results to CSV.</p>
+<p class="note"><strong>Upcoming update.</strong> This guide covers the new report controls.
+The proposed offer is <strong>Free for up to 10 users</strong>. As of 2026-12-22 the
+<a href="https://marketplace.atlassian.com/apps/4267615142/worklog-pivot?hosting=cloud&amp;tab=pricing">Marketplace pricing page</a>
+shows US$3.20 monthly or US$32 annually for a site with 1 to 10 users. Check the live price before subscribing.</p>
 <p class="note"><strong>See it before installing:</strong>
 <a href="demo/">open the three-step walkthrough and sample CSV reports</a>, or
 <a href="demo/worklog-pivot-walkthrough.mp4">watch the 36-second video</a>.
-The demo uses invented worklogs and real product screens.</p>
+The demo uses invented worklogs and shows the earlier single-project interface.</p>
 <p>Already tried it? <a href="mailto:ivanparfenchuk@gmail.com?subject=Worklog%20Pivot%20feedback">Tell us about your reporting task</a>:
 what you need, how often, and what blocked you. Please leave out confidential worklogs
 and customer data.</p>
 
 <h2>How it works</h2>
-<p>Answer "who logged how much time on what" without buying a timesheet suite.</p>
-<p>Worklog Pivot adds one page to a Jira project. You pick a date range and it builds a pivot of
-logged hours: worklog authors down the side, epics across the top, and totals along both edges.
-One toggle splits each author into ISO weeks. Sub-tasks group under their story's epic, and
-issues with no epic collapse into a single <strong>No epic</strong> column.</p>
+<p>Open <strong>Worklog Pivot</strong> in a Jira project sidebar. The first report loads
+automatically for the current project, from the start of the month through the current day.
+Each row shows a worklog author. Choose <strong>Author x week</strong> to split each person's hours into ISO weeks.</p>
 
-<h3>Why it is correct where simpler tools are not</h3>
+<h3>Choose the report scope</h3>
+<ul>
+  <li><strong>Current project</strong> uses the project you opened.</li>
+  <li><strong>Multiple projects</strong> lets you filter by name or key and tick one or more projects.
+      The picker lists up to 500 projects by name. <strong>All accessible projects</strong> searches
+      across every project you can access, including those beyond the picker limit.</li>
+  <li><strong>Custom JQL</strong> selects issues. For example, enter
+      <code>project in (ENG, OPS) AND labels = billable</code> to report on billable issues in two projects.
+      The app adds the worklog date bounds and replaces a final <code>ORDER BY</code> with issue-key order.
+      If Jira rejects the query, correct it using the error shown and run the report again.</li>
+</ul>
+<p>JQL filters issues. For example, <code>assignee in (currentUser())</code> includes all visible
+worklogs in the date range on issues assigned to you, including other people's entries.</p>
+
+<h3>Compare projects or epics</h3>
+<p>Choose <strong>Projects</strong> under <strong>Columns</strong> to compare clients when each client
+has a Jira project. Hours follow the project of the issue where time was logged, even if its epic
+belongs to another project. If Jira omits the project key, the hours appear under <strong>Unknown project</strong>.</p>
+<p><strong>Epics</strong> is the default. Sub-tasks group under their story's epic. Issues without
+a parent epic, including links stored only in the legacy Epic Link field, appear under <strong>No epic</strong>.
+Switching rows or columns recalculates the table in your browser without another Jira search.</p>
+
+<h3>How the totals are calculated</h3>
 <ul>
   <li><strong>Paginated worklogs.</strong> Jira's issue search returns only an
       issue's first 20 worklog entries. The app reads the paginated worklog endpoint,
@@ -41,18 +65,20 @@ issues with no epic collapse into a single <strong>No epic</strong> column.</p>
   <li><strong>Totals reconcile.</strong> Row totals, column totals and the grand total are summed
       from exact seconds rather than from the rounded hours on screen.</li>
 </ul>
-<p class="note">Reports covering more than 2,000 issues are truncated, with a visible warning.
+<p class="note">The 2,000-issue limit applies to the entire report across all selected projects.
+If you see a truncation warning, narrow the date range or the scope before using the totals.
 The app also stops reading an individual issue after 10,000 worklog entries. That per-issue
 limit currently has no separate warning, so totals can be incomplete for such an issue.</p>
 
 <h2>Key features</h2>
 <ul>
-  <li>Pivot of logged hours by author and epic, for any date range.</li>
+  <li>Cross-project reports by author and project or epic, with optional custom JQL.</li>
   <li>Weekly toggle that splits each author into ISO weeks.</li>
   <li>Row, column and grand totals summed from exact seconds.</li>
   <li>Explicit timezone handling, shown in the footer and stamped into every export.</li>
-  <li>CSV export of either the pivot as displayed or the raw worklog rows, generated in your
-      browser and saved to your own device.</li>
+  <li>CSV export of the displayed pivot or raw worklogs, generated in your browser and saved
+      to your own device. Each raw row includes project key and name, issue, epic, author,
+      start time, logged date, comment excerpt, exact seconds and decimal hours.</li>
   <li>A footer that reports issues read, entries counted and entries excluded.</li>
   <li>Read-only. Nothing is written back to Jira.</li>
 </ul>
@@ -62,8 +88,10 @@ limit currently has no separate warning, so totals can be incomplete for such an
   <li>Install the app from the Marketplace. This needs Jira administrator rights.</li>
   <li>Open any Jira project.</li>
   <li>In the project sidebar, choose <strong>Worklog Pivot</strong>.</li>
-  <li>Choose a date-range preset, or choose <strong>Custom range</strong> and set the start
-      and end dates, then select <strong>Run report</strong>. The initial report loads automatically.</li>
+  <li>Choose a <strong>Scope</strong> and a date-range preset, or choose <strong>Custom range</strong>
+      and set the start and end dates. Select <strong>Run report</strong> after changing the scope or dates.</li>
+  <li>Choose <strong>Rows</strong> and <strong>Columns</strong>. Open <strong>Export</strong> to download
+      the pivot or the individual worklogs. If downloads are blocked, use <strong>Copy</strong> or <strong>Show as text</strong>.</li>
   <li>The app uses the timezone provided by Jira, falling back to UTC. Check the footer
       for the timezone used; there is no timezone selector in the app.</li>
 </ol>
@@ -98,10 +126,16 @@ limit currently has no separate warning, so totals can be incomplete for such an
       is the behaviour that distinguishes it from an issue-level date filter.</li>
   <li><strong>Check the weekly split.</strong> Turn on the weekly toggle. Each author should split
       into ISO weeks, and the totals should still reconcile to the same grand total.</li>
+  <li><strong>Check a cross-project report.</strong> Select two projects with logged time and run
+      the report. Switch to <strong>Projects</strong>. Check each column against that project's
+      individual report for the same dates. Switch back to <strong>Epics</strong> and check that
+      the grand total stays the same. Only compare complete reports.</li>
+  <li><strong>Check custom JQL.</strong> Run <code>project in (ENG, OPS)</code> with your two
+      project keys and the same dates. Confirm that the totals match the picker selection.</li>
   <li><strong>Check the exports.</strong> Export the pivot as CSV and open it. It should match
       what is on screen. Then export the raw worklog rows and confirm they are the individual
-      entries behind the pivot. The filename carries the project, the range and the
-      timezone.</li>
+      entries behind the pivot. The filename includes the scope, range and timezone.
+      Custom queries use <code>custom-jql</code> in the filename to keep the query text private.</li>
   <li><strong>Check the timezone.</strong> Read the timezone in the report footer. For worklogs
       near midnight, compare the included date using that same timezone rather than your
       device timezone.</li>
@@ -127,14 +161,16 @@ scope is unchanged.</p>
 issues and worklogs needed for the report through Atlassian's APIs. Report calculations and
 CSV creation take place in your browser. The app does not send report content to a URSACORP
 server, use Forge Storage, or add external analytics.</p>
+<p>After a CSV export, you may see an optional Marketplace review link. Dismissing it saves
+only a dismissal flag in browser local storage when available. The app does not save your
+JQL, project selection or worklogs there.</p>
 <p>CSV files you choose to export are saved to your device and remain under your control.
 Atlassian makes installation and operational usage metadata available to us for support and
 service operation; that metadata does not establish that a report or CSV was completed.
 See the <a href="https://privacy.ursacorp.org/#atlassian">privacy policy</a>.</p>
 <p class="note" data-release-status="production-deployed">Browser-based version 2.3.0
 was released to production on 2026-10-28. It removes app-owned Forge resolver functions while
-keeping the existing read-only scopes and report features. Refresh an already-open app page
-to load the new version.</p>
+keeping the existing read-only scope. The cross-project controls described above are a later update.</p>
 
 <h2>Support</h2>
 <p><a href="mailto:support@ursacorp.org">support@ursacorp.org</a></p>
