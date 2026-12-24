@@ -134,9 +134,11 @@ through Atlassian's APIs. It does not send Jira content to a URSACORP backend.</
 <li>The app manifests declare no external egress permissions or remote services. This is a
 restriction on app traffic, not a claim that users cannot download or share their own exports.</li>
 <li>The apps use no Forge Storage or app database. Report data is held in browser memory;
-display preferences can remain in local storage, and downloaded CSV files remain on the user's
-device until the user removes them. Dashboard gadget settings are saved in Jira's gadget
-configuration, not Forge Storage. Jira's own records remain subject to the site's policies.</li>
+small display preferences and optional user-saved billing rate-card presets (in Worklog Pivot,
+scoped per site and account and never containing worklogs or invoices) can remain in local storage,
+and downloaded CSV files remain on the user's device until the user removes them. Dashboard gadget
+settings are saved in Jira's gadget configuration, not Forge Storage. Jira's own records remain
+subject to the site's policies.</li>
 <li>No external analytics, tracking pixels or telemetry are added by the apps. Atlassian
 provides installation and operational usage metadata to the vendor. We use that metadata for
 service operation and support, separately from information people choose to send to us.</li>
@@ -144,9 +146,9 @@ service operation and support, separately from information people choose to send
 <code>requestJira</code> calls and remove app-owned Forge resolver functions. Earlier versions
 used resolver functions on Atlassian's infrastructure.</li>
 </ul>
-<p class="note" data-release-status="production-deployed">Architecture reviewed 2026-10-28.
-Worklog Pivot 2.3.0 and Epic Lens 2.2.0 were released to production after development-site
-verification. They use browser Jira requests and have no app-owned Forge resolver functions.</p>
+<p class="note" data-release-status="production-deployed">Architecture reviewed 2026-12-24.
+Worklog Pivot 3.2.0 and Epic Lens 2.2.0 use browser Jira requests and have no app-owned Forge
+resolver functions, no external egress, and read-only Jira scopes.</p>
 
 <h3>Least privilege</h3>
 <ul>
@@ -211,7 +213,7 @@ technical description makes no additional claim about legal roles or compliance 
 </ul>
 <p>This policy is reviewed at least annually, and after any incident of high severity or above.</p>
 
-<footer>URSACORP LLC &middot; Yerevan, Armenia &middot; Last updated 28 October 2026 &middot;
+<footer>URSACORP LLC &middot; Yerevan, Armenia &middot; Last updated 24 December 2026 &middot;
 <a href="/">Documentation</a> &middot;
 <a href="https://privacy.ursacorp.org/#atlassian">Privacy policy</a></footer>
 </body>

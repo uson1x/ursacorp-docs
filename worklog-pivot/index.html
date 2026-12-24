@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Worklog Pivot — Documentation</title>
-<meta name="description" content="Build cross-project Jira worklog reports with project selection or custom JQL. Group hours by project or epic, check weekly totals and export CSV.">
+<meta name="description" content="Build cross-project Jira worklog reports with project selection or custom JQL. Group hours by project or epic, apply effective-date billing rates, reconcile invoices, and export CSV.">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <p class="crumb"><a href="/">URSACORP Apps</a> / Worklog Pivot</p>
 <h1>Worklog Pivot</h1>
 <p class="lede">See how many hours each person logged across Jira projects. Select projects or use
-custom JQL, compare hours by project or epic, and export the results to CSV.</p>
-<p class="note"><strong>Upcoming update.</strong> This guide covers the new report controls.
-The proposed offer is <strong>Free for up to 10 users</strong>. As of 2026-12-22 the
-<a href="https://marketplace.atlassian.com/apps/4267615142/worklog-pivot?hosting=cloud&amp;tab=pricing">Marketplace pricing page</a>
-shows US$3.20 monthly or US$32 annually for a site with 1 to 10 users. Check the live price before subscribing.</p>
+custom JQL, compare hours by project or epic, optionally apply effective-date billing rates
+and invoice reconciliation, and export the results to CSV.</p>
+<p class="note"><strong>Free for up to 10 users.</strong> Version 3.2.0 is live on Jira Cloud
+and eligible for Atlassian's <em>Runs on Atlassian</em> program. Check current tier pricing on the
+<a href="https://marketplace.atlassian.com/apps/4267615142/worklog-pivot?hosting=cloud&amp;tab=pricing">Marketplace pricing page</a>.</p>
 <p class="note"><strong>See it before installing:</strong>
 <a href="demo/">open the three-step walkthrough and sample CSV reports</a>, or
 <a href="demo/worklog-pivot-walkthrough.mp4">watch the 36-second video</a>.
@@ -70,15 +70,37 @@ If you see a truncation warning, narrow the date range or the scope before using
 The app also stops reading an individual issue after 10,000 worklog entries. That per-issue
 limit currently has no separate warning, so totals can be incomplete for such an issue.</p>
 
+<h3>Effective-date billing rates and invoice reconciliation</h3>
+<p>Billing is off by default so hours-only reports stay clean. Turn on <strong>Billing rates</strong>
+to price the filtered worklogs in your browser without changing anything in Jira:</p>
+<ul>
+  <li><strong>Precedence and effective dates.</strong> Define hourly rules by
+      <code>Author + project</code>, <code>Author</code>, <code>Project</code>, or
+      <code>Default</code>, each with an <code>Effective from</code> date (<code>YYYY-MM-DD</code>).
+      Every worklog entry is matched against the most specific rule active on its logged date
+      (using the report's Jira timezone), so mid-month rate changes do not shift historical entries.</li>
+  <li><strong>Exact integer-cent math.</strong> Each entry is calculated from exact logged seconds
+      with half-up rounding in <code>USD</code>, <code>EUR</code>, <code>GBP</code>, or any 3-letter
+      ISO currency code. Unmatched entries and duplicate rules are flagged explicitly.</li>
+  <li><strong>CSV rate cards and optional browser preset.</strong> Import or export your rate card
+      as CSV, or save it in your browser's local storage (scoped to your Jira site and account)
+      when you want it available next time.</li>
+  <li><strong>Retroactive invoice diff.</strong> Paste or import a previously billed invoice CSV
+      to compare <strong>Was</strong>, <strong>Should be</strong>, and <strong>Delta</strong> totals
+      before issuing an adjustment, and export billable pivot or raw worklog CSVs.</li>
+</ul>
+
 <h2>Key features</h2>
 <ul>
   <li>Cross-project reports by author and project or epic, with optional custom JQL.</li>
   <li>Weekly toggle that splits each author into ISO weeks.</li>
+  <li>Optional effective-date billing rates, CSV rate cards, and invoice reconciliation diff
+      (Was / Should be / Delta), calculated entirely in your browser.</li>
   <li>Row, column and grand totals summed from exact seconds.</li>
   <li>Explicit timezone handling, shown in the footer and stamped into every export.</li>
-  <li>CSV export of the displayed pivot or raw worklogs, generated in your browser and saved
+  <li>CSV export of the displayed pivot, raw worklogs, or billable reports, generated in your browser and saved
       to your own device. Each raw row includes project key and name, issue, epic, author,
-      start time, logged date, comment excerpt, exact seconds and decimal hours.</li>
+      start time, logged date, comment excerpt, exact seconds and decimal hours (plus applied rate and amount when billing is enabled).</li>
   <li>A footer that reports issues read, entries counted and entries excluded.</li>
   <li>Read-only. Nothing is written back to Jira.</li>
 </ul>
@@ -162,15 +184,19 @@ issues and worklogs needed for the report through Atlassian's APIs. Report calcu
 CSV creation take place in your browser. The app does not send report content to a URSACORP
 server, use Forge Storage, or add external analytics.</p>
 <p>After a CSV export, you may see an optional Marketplace review link. Dismissing it saves
-only a dismissal flag in browser local storage when available. The app does not save your
-JQL, project selection or worklogs there.</p>
+only a dismissal flag in browser local storage when available. If you explicitly choose
+<strong>Save in browser</strong> inside the optional Billing rates panel, your currency and rate-card
+rules are stored in browser local storage scoped to your Jira site and account, and can be cleared
+at any time. The app never saves your JQL, project selection, invoices or worklogs in local storage.</p>
 <p>CSV files you choose to export are saved to your device and remain under your control.
 Atlassian makes installation and operational usage metadata available to us for support and
 service operation; that metadata does not establish that a report or CSV was completed.
 See the <a href="https://privacy.ursacorp.org/#atlassian">privacy policy</a>.</p>
-<p class="note" data-release-status="production-deployed">Browser-based version 2.3.0
-was released to production on 2026-10-28. It removes app-owned Forge resolver functions while
-keeping the existing read-only scope. The cross-project controls described above are a later update.</p>
+<p class="note" data-release-status="production-deployed">Version 3.2.0 was released to production
+on 2026-12-24 and is eligible for Atlassian's <em>Runs on Atlassian</em> program. It adds
+browser-side effective-date billing rates and invoice reconciliation on top of the cross-project
+and JQL controls while keeping the single read-only <code>read:jira-work</code> scope and zero
+external egress.</p>
 
 <h2>Support</h2>
 <p><a href="mailto:support@ursacorp.org">support@ursacorp.org</a></p>
