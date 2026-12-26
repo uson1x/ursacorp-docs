@@ -13,8 +13,10 @@
 <p class="lede">See how many hours each person logged across Jira projects. Select projects or use
 custom JQL, compare hours by project or epic, optionally apply effective-date billing rates
 and invoice reconciliation, and export the results to CSV.</p>
-<p class="note"><strong>Free for up to 10 users.</strong> Version 3.2.0 is live on Jira Cloud
-and eligible for Atlassian's <em>Runs on Atlassian</em> program. Check current tier pricing on the
+<p class="note"><strong>Free for up to 10 users.</strong> Version 3.3.0 is live on Jira Cloud
+and eligible for Atlassian's <em>Runs on Atlassian</em> program. It adds the read-only
+<strong>Worklog Pivot Assistant</strong> Rovo agent alongside the project page and billing tools.
+Check current tier pricing on the
 <a href="https://marketplace.atlassian.com/apps/4267615142/worklog-pivot?hosting=cloud&amp;tab=pricing">Marketplace pricing page</a>.</p>
 <p class="note"><strong>Try it before installing.</strong>
 <a href="demo/">Open the billing playground</a> to edit effective-date rates, compare a sent invoice
@@ -90,6 +92,24 @@ to price the filtered worklogs in your browser without changing anything in Jira
       to compare <strong>Was</strong>, <strong>Should be</strong>, and <strong>Delta</strong> totals
       before issuing an adjustment, and export billable pivot or raw worklog CSVs.</li>
 </ul>
+
+<h3>Worklog Pivot Assistant (Rovo agent)</h3>
+<p>On sites with Atlassian Rovo enabled, <strong>Worklog Pivot Assistant</strong> provides three
+read-only <code>GET</code> actions that run as the signed-in viewer inside Atlassian's Forge runtime
+using the same <code>read:jira-work</code> scope:</p>
+<ul>
+  <li><strong>Get worklog summary</strong> — summarizes visible worklogs by author and epic or project
+      (optionally split by ISO week) across projects or custom JQL.</li>
+  <li><strong>Audit worklog anomalies</strong> — flags observed authors below an expected hours threshold,
+      hours logged on issues with <strong>No epic</strong>, single-day spikes (default &gt;10h), and excluded
+      out-of-range entries.</li>
+  <li><strong>Estimate billable worklogs</strong> — prices filtered worklogs using chat-supplied hourly
+      rates or effective-date CSV rate cards with the same cent-exact engine as the project page.</li>
+</ul>
+<p class="note">Rovo actions run strictly read-only and never write to Jira. If Rovo does not supply the
+viewer's timezone, the action falls back to UTC and reports that explicitly alongside any warnings or
+truncation counts. Rates supplied in Rovo chat are processed inside Atlassian's Forge runtime and are
+never sent to a URSACORP server.</p>
 
 <h2>Key features</h2>
 <ul>
@@ -193,11 +213,11 @@ at any time. The app never saves your JQL, project selection, invoices or worklo
 Atlassian makes installation and operational usage metadata available to us for support and
 service operation; that metadata does not establish that a report or CSV was completed.
 See the <a href="https://privacy.ursacorp.org/#atlassian">privacy policy</a>.</p>
-<p class="note" data-release-status="production-deployed">Version 3.2.0 was released to production
-on 2026-12-24 and is eligible for Atlassian's <em>Runs on Atlassian</em> program. It adds
-browser-side effective-date billing rates and invoice reconciliation on top of the cross-project
-and JQL controls while keeping the single read-only <code>read:jira-work</code> scope and zero
-external egress.</p>
+<p class="note" data-release-status="production-deployed">Version 3.3.0 was released to production
+on 2026-12-26 and is eligible for Atlassian's <em>Runs on Atlassian</em> program. It adds the read-only
+<strong>Worklog Pivot Assistant</strong> Rovo agent (three Forge <code>GET</code> actions running as the
+viewer) on top of the browser-based cross-project, JQL, effective-date billing and invoice reconciliation
+controls while keeping the single read-only <code>read:jira-work</code> scope and zero external egress.</p>
 
 <h2>Support</h2>
 <p><a href="mailto:support@ursacorp.org">support@ursacorp.org</a></p>

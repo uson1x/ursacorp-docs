@@ -142,13 +142,14 @@ subject to the site's policies.</li>
 <li>No external analytics, tracking pixels or telemetry are added by the apps. Atlassian
 provides installation and operational usage metadata to the vendor. We use that metadata for
 service operation and support, separately from information people choose to send to us.</li>
-<li>The Worklog Pivot and Epic Lens versions released on 2026-10-28 use browser
-<code>requestJira</code> calls and remove app-owned Forge resolver functions. Earlier versions
-used resolver functions on Atlassian's infrastructure.</li>
+<li>The Worklog Pivot project page and Epic Lens use browser <code>requestJira</code> calls.
+Worklog Pivot 3.3.0 also includes three read-only Forge Rovo agent <code>GET</code> actions executed
+inside Atlassian's Forge Node.js runtime via <code>asUser().requestJira()</code> with the same
+<code>read:jira-work</code> scope, active Forge license checks, and zero external egress.</li>
 </ul>
-<p class="note" data-release-status="production-deployed">Architecture reviewed 2026-12-24.
-Worklog Pivot 3.2.0 and Epic Lens 2.2.0 use browser Jira requests and have no app-owned Forge
-resolver functions, no external egress, and read-only Jira scopes.</p>
+<p class="note" data-release-status="production-deployed">Architecture reviewed 2026-12-26.
+Worklog Pivot 3.3.0 (browser project page plus read-only Forge Rovo <code>GET</code> actions) and
+Epic Lens 2.2.0 use read-only Jira scopes, no external egress, and no vendor backend.</p>
 
 <h3>Least privilege</h3>
 <ul>
@@ -213,7 +214,7 @@ technical description makes no additional claim about legal roles or compliance 
 </ul>
 <p>This policy is reviewed at least annually, and after any incident of high severity or above.</p>
 
-<footer>URSACORP LLC &middot; Yerevan, Armenia &middot; Last updated 24 December 2026 &middot;
+<footer>URSACORP LLC &middot; Yerevan, Armenia &middot; Last updated 26 December 2026 &middot;
 <a href="/">Documentation</a> &middot;
 <a href="https://privacy.ursacorp.org/#atlassian">Privacy policy</a></footer>
 </body>
