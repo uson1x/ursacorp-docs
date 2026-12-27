@@ -69,7 +69,7 @@ a.primary:hover { background: #0749b5; }
 .section-head { margin-bottom: 20px; gap: 8px; }
 .section-head p { margin: 0; font-size: 14px; color: var(--muted); }
 .collection { padding-block: 38px 34px; }
-.cards,.proof { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+.cards,.proof { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
 .product-card,.proof a { border: 1px solid var(--line); padding: 21px; border-radius: 14px; box-shadow: 0 3px 10px #10244308; min-width: 0; }
 .product-card { display: flex; flex-direction: column; }
 .app-icon { width: 42px; height: 42px; flex: none; }
@@ -85,6 +85,7 @@ a.primary:hover { background: #0749b5; }
 .strip h2 { font-size: 23px; }
 .strip p { margin: 5px 0 0; }
 .intro .bound { padding-block: 42px; }
+.intro h1.actions span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .tags { gap: 8px 16px; font-size: 14px; font-weight: 600; color: var(--muted); margin-top: 18px; }
 .tags span:first-child { color: var(--green); }
 .doc { display: grid; grid-template-columns: minmax(0,760px) 240px; gap: 8%; padding-block: 38px; }

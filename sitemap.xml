@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://docs.ursacorp.org/</loc></url>
+  <url><loc>https://docs.ursacorp.org/due-date-history/</loc></url>
+  <url><loc>https://docs.ursacorp.org/due-date-history/demo/</loc></url>
   <url><loc>https://docs.ursacorp.org/epic-lens/</loc></url>
   <url><loc>https://docs.ursacorp.org/epic-lens/demo/</loc></url>
   <url><loc>https://docs.ursacorp.org/forge-migration/</loc></url>
@@ -15,6 +17,8 @@
   <url><loc>https://docs.ursacorp.org/security/</loc></url>
   <url><loc>https://docs.ursacorp.org/sprint-countdown/</loc></url>
   <url><loc>https://docs.ursacorp.org/sprint-countdown/demo/</loc></url>
+  <url><loc>https://docs.ursacorp.org/stale-page-audit/</loc></url>
+  <url><loc>https://docs.ursacorp.org/stale-page-audit/demo/</loc></url>
   <url><loc>https://docs.ursacorp.org/worklog-pivot/</loc></url>
   <url><loc>https://docs.ursacorp.org/worklog-pivot/demo/</loc></url>
   <url><loc>https://docs.ursacorp.org/worklog-pivot/demo/walkthrough.html</loc></url>

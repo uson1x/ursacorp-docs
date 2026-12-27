@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security Policy · URSACORP</title>
-<meta name="description" content="How we handle security reports, manage vulnerabilities and protect Jira data across our four Forge apps.">
+<meta name="description" content="Review permissions, storage and data handling for six Jira and Confluence Cloud apps, and learn how to report a security issue.">
 <link rel="canonical" href="https://docs.ursacorp.org/security/">
 <meta property="og:title" content="Security Policy · URSACORP">
-<meta property="og:description" content="How we handle security reports, manage vulnerabilities and protect Jira data across our four Forge apps.">
+<meta property="og:description" content="Review permissions, storage and data handling for six Jira and Confluence Cloud apps, and learn how to report a security issue.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.ursacorp.org/security/">
 <link rel="icon" href="data:,">
@@ -16,43 +16,27 @@
 <body>
 <header class="mast"><div class="bound">
 <a class="wordmark" href="/"><svg width="33" height="35" viewBox="0 0 32 34" aria-hidden="true"><path fill="#1662ef" d="M1 2l8 4v14l7 4 7-4V6l8-4v22l-15 9-15-9z"/><path fill="#65a5ff" d="M12 0l8 4v13l-4 2-4-2z"/></svg>URSACORP</a>
-<nav aria-label="Main"><a href="/#apps">Jira apps</a><a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a><a class="contact" href="mailto:support@ursacorp.org">Support ↗</a></nav>
+<nav aria-label="Main"><a href="/#apps">Apps</a><a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a><a class="contact" href="mailto:support@ursacorp.org">Support ↗</a></nav>
 </div></header>
 <main>
 <div class="intro"><div class="bound">
-<p class="eyebrow">URSACORP LLC · Updated 27 December 2026</p>
+<p class="eyebrow">URSACORP LLC · Updated 28 December 2026</p>
 <h1 class="actions">Security Policy</h1>
-<p class="lede">How we handle security reports, manage vulnerabilities and protect Jira data across our four Forge apps.</p>
+<p class="lede">Review permissions, storage and data handling for six Jira and Confluence Cloud apps, and learn how to report a security issue.</p>
 <a class="btn primary" href="mailto:security@ursacorp.org">Report a vulnerability ↗</a>
 </div></div>
 <div class="bound doc">
 <article class="copy">
-<p>This is the Partner Security Policy for <strong>URSACORP LLC</strong>, covering the four
-apps we publish for Jira Cloud: <a href="/issue-aging-chart/">Issue Aging Chart</a>,
-<a href="/epic-lens/">Epic Lens</a>, <a href="/sprint-countdown/">Sprint Countdown</a> and
-<a href="/worklog-pivot/">Worklog Pivot</a>. Data-collection practices are covered separately
-in our <a href="https://privacy.ursacorp.org/#atlassian">privacy policy</a>.</p>
-
-<p class="note">URSACORP is a small company and this policy describes what actually happens,
-not an aspirational programme. Where we do not hold a certification or run a control, we say so
-rather than leaving it vague.</p>
+<p>This Partner Security Policy covers the six Forge apps from <strong>URSACORP LLC</strong>.
+See the <a href="#app-scopes">app permissions and storage table</a> for the scope of each installation.
+Our <a href="https://privacy.ursacorp.org/#atlassian">privacy policy</a> covers data collection.</p>
 
 <h2 id="reporting-a-vulnerability">Reporting a vulnerability</h2>
 
-<p>Email <a href="mailto:security@ursacorp.org">security@ursacorp.org</a>. This address is
-monitored and security reports are prioritised over all other correspondence.</p>
-
-<p>Please include the app and version, what you did, what happened, and what you expected.
-A proof of concept, a screenshot or a short screen recording helps a great deal. If a report
-needs to be encrypted, say so in a first message and we will arrange a channel.</p>
-
-<p>What to expect from us:</p>
-<ul>
-<li>An acknowledgement within the timeframe in the table below, from a person, not an autoresponder.</li>
-<li>An assessment of severity and impact, and our reasoning, so you can disagree with it.</li>
-<li>Progress updates until the issue is closed.</li>
-<li>Credit in the release notes if you want it, and none if you do not.</li>
-</ul>
+<p>Email <a href="mailto:security@ursacorp.org">security@ursacorp.org</a> with the app name,
+version, steps to reproduce the problem, expected behaviour and observed impact. Remove credentials
+and customer data from examples and screenshots. If you need an encrypted channel, ask about it
+before sharing the details.</p>
 
 <p>We do not run a paid bug bounty. We will not pursue legal action against anyone who reports
 a vulnerability to us in good faith, who stays within their own Jira site or a test site they
@@ -64,7 +48,7 @@ reasonable chance to fix the issue before disclosing it publicly.</p>
 <p>We treat all of the following as security incidents, whether we find them ourselves or they
 are reported by a customer, a researcher or Atlassian:</p>
 <ul>
-<li>A flaw that lets a user see Jira data they have no permission to see, or that lets
+<li>A flaw that lets a user see Jira or Confluence data they have no permission to see, or that lets
 untrusted content execute in another user's browser.</li>
 <li>A high or critical severity vulnerability in a dependency the app actually reaches at runtime.</li>
 <li>Compromise of a credential that can publish or modify an app: the Atlassian account,
@@ -72,126 +56,109 @@ the Forge CLI token, or the GitHub account holding the source.</li>
 <li>Any suspected unauthorised change to a published version of an app.</li>
 </ul>
 
-<h3>Response targets</h3>
-<div class="wrap">
-<table>
-<thead><tr><th>Severity</th><th>Meaning</th><th>Acknowledge</th><th>Fix or mitigate</th></tr></thead>
-<tbody>
-<tr><td>Critical</td><td>Cross-tenant data exposure, or a compromised publishing credential</td><td>2 business days</td><td>10 calendar days</td></tr>
-<tr><td>High</td><td>Data visible beyond the viewer's own Jira permissions, or stored XSS</td><td>5 business days</td><td>4 weeks</td></tr>
-<tr><td>Medium</td><td>Requires unusual preconditions, limited impact</td><td>5 business days</td><td>12 weeks</td></tr>
-<tr><td>Low</td><td>Hardening and defence in depth</td><td>5 business days</td><td>25 weeks</td></tr>
-</tbody>
-</table>
-</div>
-<p>The fix timeframes are the ones Atlassian's
-<a href="https://developer.atlassian.com/platform/marketplace/security-bugfix-policy/">Security
-Bug Fix Policy for Marketplace apps</a> requires of every cloud app. We commit to that required
-floor rather than advertising faster targets a company of this size could not reliably staff;
-in practice a reachable critical or high finding in apps this small is usually fixed much
-sooner. Where this page and Atlassian's policy ever diverge, Atlassian's policy governs.</p>
+<h3>Severity and remediation</h3>
+<p>We assess the impact on customer data, the permissions needed to trigger the issue and the
+versions affected. The applicable Marketplace requirements are in Atlassian’s
+<a href="https://developer.atlassian.com/platform/marketplace/security-bugfix-policy/">Security Bug Fix Policy</a>.</p>
 
 <h3>What we do</h3>
 <ol>
 <li><strong>Record.</strong> The report is logged with the app, version, reporter, and known impact.</li>
-<li><strong>Assess.</strong> We reproduce the issue on a test Jira site, assign a severity from
-the table above, and establish which published versions are affected.</li>
-<li><strong>Contain.</strong> A compromised publishing credential is rotated first: Atlassian
-account password and MFA, Forge CLI token, GitHub token. If a published version is actively
-harmful we ask Atlassian to unlist it rather than leave it installable while a fix is built.</li>
+<li><strong>Assess.</strong> We investigate on a test site, assess severity and establish which published versions are affected.</li>
+<li><strong>Contain.</strong> We rotate compromised publishing credentials and ask Atlassian
+to unlist an actively harmful version while we prepare a fix.</li>
 <li><strong>Fix.</strong> We patch, deploy to a test site, verify the specific failure is gone,
 then release a new version through the Marketplace.</li>
-<li><strong>Notify.</strong> For any incident of high severity or above we notify Atlassian and
-affected customers within the timelines in Atlassian's incident and vulnerability notification
-guidance. Notification is not held back waiting for a fix: a report of what is known and what
-is being done comes first.</li>
-<li><strong>Close.</strong> We write down the cause and what changed, so the same failure
-cannot recur silently.</li>
+<li><strong>Notify.</strong> Incident reporting follows applicable Atlassian notification requirements.</li>
+<li><strong>Close.</strong> We document the cause and the corrective action.</li>
 </ol>
 
 <h2 id="vulnerability-management">Vulnerability management</h2>
 
-<p>The apps use Atlassian Forge and Jira APIs without a separate URSACORP service receiving
-Jira content. They hold no customer credentials and use no app database. We review both our own
-input and output handling and the dependencies used by the browser interface.</p>
+<p>We review how the apps handle data from Jira and Confluence and the dependencies used by
+the interfaces and Forge functions. The apps hold no customer credentials.</p>
 
 <ul>
 <li><strong>Dependency scanning (SCA).</strong> We run <code>npm audit</code> against the full
 dependency tree of every app before each release. GitHub Dependabot alerts are enabled on the
 source repositories, so new advisories against already-released dependencies reach us without
 us having to look for them.</li>
-<li><strong>Triage.</strong> Each finding is assessed for whether the app actually reaches the
-vulnerable code path at runtime, not just whether the package appears in the tree. Reachable
-high and critical findings are fixed on the timelines above. Findings we judge unreachable are
-recorded with the reasoning and revisited at the next release rather than dismissed.</li>
+<li><strong>Triage.</strong> We check whether the app reaches the vulnerable code path at
+runtime and record the reasoning for findings considered unreachable.</li>
 <li><strong>Disclosure.</strong> Known unresolved findings are disclosed in our Atlassian
 Marketplace security questionnaire responses rather than left unmentioned.</li>
-<li><strong>Patching.</strong> Dependency updates ship as part of ordinary releases. A fix for
-a reachable high or critical finding is released on its own if it would otherwise wait.</li>
-<li><strong>Change review.</strong> URSACORP is a one-person company, so there is no second
-reviewer. Every change is instead re-read before release against a fixed checklist covering the
-places where Jira data crosses into the page: output escaping, query construction, and CSV
-export. We describe this accurately rather than call it peer review.</li>
+<li><strong>Patching.</strong> We prioritise updates by severity and runtime exposure.</li>
+<li><strong>Change review.</strong> The developer reviews output escaping, query construction
+and CSV export. URSACORP has one developer and no independent peer reviewer.</li>
 </ul>
-
-<p>We do not currently run automated SAST or DAST tooling, and we do not employ external
-penetration testers. We would rather state that plainly than imply coverage we do not have.</p>
+<p>We do not currently run automated SAST or DAST tooling or employ external penetration testers.</p>
 
 <h2 id="security-controls">Security controls</h2>
 
-<h3>Architecture</h3>
-<ul>
-<li>All four apps use <a href="https://developer.atlassian.com/platform/forge/">Atlassian
-Forge</a> to host their interfaces. The interface runs in the viewer's browser and reads Jira
-through Atlassian's APIs. It does not send Jira content to a URSACORP backend.</li>
-<li>The app manifests declare no external egress permissions or remote services. This is a
-restriction on app traffic, not a claim that users cannot download or share their own exports.</li>
-<li>The apps use no Forge Storage or app database. Interactive report data is held in browser memory.
-Small display preferences and optional user-saved billing rate-card presets (in Worklog Pivot,
-scoped per site and account and never containing worklogs or invoices) can remain in local storage,
-and downloaded CSV files remain on the user's device until the user removes them. Dashboard gadget
-settings are saved in Jira's gadget configuration, not Forge Storage. Jira's own records remain
-subject to the site's policies.</li>
-<li>No external analytics, tracking pixels or telemetry are added by the apps. Atlassian
-provides installation and operational usage metadata to the vendor. We use that metadata for
-service operation and support, separately from information people choose to send to us.</li>
-<li>The Worklog Pivot project page and Epic Lens use browser <code>requestJira</code> calls.
-Worklog Pivot 3.3.0 also includes three read-only Forge Rovo agent <code>GET</code> actions executed
-inside Atlassian's Forge Node.js runtime via <code>asUser().requestJira()</code> with the same
-<code>read:jira-work</code> scope, active Forge license checks, and zero external egress.</li>
-</ul>
-<h3>Read-only Rovo agents</h3>
-<p>Worklog Pivot v3.3.0, Epic Lens v3.1.0, Sprint Countdown v3.1.0 and Issue Aging Chart v2.3.0 include read-only Rovo features for sites with Rovo enabled. Agent actions run in Forge as the viewer. They use each app’s existing Jira scopes and cannot write to Jira. The four apps participate in Runs on Atlassian.</p>
-<p>The public demos use fictional data. The prompt previews compute sample answers locally without connecting to Jira or Rovo.</p>
+<h3>Runs on Atlassian architecture</h3>
+<p>Atlassian Forge hosts all six apps. They read Jira or Confluence as the signed-in viewer
+through the Forge bridge or Forge functions. The viewer’s permissions determine which records
+the app can read. No app requests a Jira or Confluence write scope or asks for user credentials.</p>
+<p>All six apps run on Atlassian with <strong>zero external egress</strong>. Their manifests declare
+no external egress permissions or remote services. No URSACORP backend receives report content.
+The apps add no external analytics. Atlassian provides installation and operational metadata.</p>
 
-<h3>Least privilege</h3>
-<ul>
-<li>Every app requests read-only Jira scopes. None requests any write scope.</li>
-<li>Each app requests the smallest set its API calls actually require. The exact scopes, with a
-justification for each one, are listed on each app's documentation page.</li>
-<li>Every Jira request runs as the signed-in viewer and is checked against that viewer's
-Jira permissions. Browser requests use Atlassian's Forge bridge; older resolver versions use
-<code>asUser()</code>. Permission-failure responses are covered by automated fixtures.
-The 2026-10-28 release was verified live with the site owner; a separate restricted-user
-live test was not performed.</li>
-<li>The apps never ask users for Atlassian API tokens, personal access tokens or passwords,
-and hold no customer credentials of any kind.</li>
-</ul>
+<h3 id="app-scopes">App permissions and storage</h3>
+<div class="wrap">
+<table>
+<caption>Forge scopes for each app. Select an app for its permission details.</caption>
+<thead><tr><th scope="col">App</th><th scope="col">Requested scopes</th><th scope="col">Data access and storage</th></tr></thead>
+<tbody>
+  <tr>
+    <th scope="row"><a href="/worklog-pivot/#permissions">Worklog Pivot</a></th>
+    <td><code>read:jira-work</code></td>
+    <td>Reads issues, projects and worklogs. Optional report and rate presets stay in the browser. No Forge storage.</td>
+  </tr>
+  <tr>
+    <th scope="row"><a href="/epic-lens/#permissions">Epic Lens</a></th>
+    <td><code>read:board-scope:jira-software</code><br><code>read:project:jira</code><br><code>read:sprint:jira-software</code><br><code>read:issue-details:jira</code><br><code>read:jql:jira</code><br><code>read:audit-log:jira</code><br><code>read:avatar:jira</code><br><code>read:field-configuration:jira</code><br><code>read:issue-meta:jira</code></td>
+    <td>Reads boards, sprints, issues and epic fields. The all-open-work view requires additional Jira search scopes. No Forge storage.</td>
+  </tr>
+  <tr>
+    <th scope="row"><a href="/sprint-countdown/#permissions">Sprint Countdown</a></th>
+    <td><code>read:board-scope:jira-software</code><br><code>read:sprint:jira-software</code><br><code>read:issue-details:jira</code><br><code>read:jql:jira</code><br><code>read:project:jira</code></td>
+    <td>Reads boards, sprints and issues to calculate remaining time and progress. No Forge storage.</td>
+  </tr>
+  <tr>
+    <th scope="row"><a href="/issue-aging-chart/#permissions">Issue Aging Chart</a></th>
+    <td><code>read:jira-work</code></td>
+    <td>Reads issues, status metadata and change history to compare work in progress with completed cycles. No Forge storage.</td>
+  </tr>
+  <tr>
+    <th scope="row"><a href="/due-date-history/#permissions">Due Date History &amp; Schedule Slips for Jira</a></th>
+    <td><code>read:jira-work</code><br><code>storage:app</code></td>
+    <td>Reads fields, issues, links and date history. Only the project page saves private pins in Forge KVS with a 90-day expiry. Zero external egress.</td>
+  </tr>
+  <tr>
+    <th scope="row"><a href="/stale-page-audit/#permissions">Stale Pages &amp; Content Audit for Confluence</a></th>
+    <td><code>search:confluence</code></td>
+    <td>Searches visible page metadata for age, labels and ownership. Results stay in memory. Zero app storage, zero write scopes and zero external egress.</td>
+  </tr>
+</tbody>
+</table>
+</div>
+<p>Due Date History keeps one private baseline per installation, viewer and project or exact JQL selection.
+The snapshot includes issue details and blocking links. Each comparison checks current Jira visibility.
+Issues outside the viewer’s current results contribute only an anonymous count.
+See <a href="/due-date-history/#data-handling">what a pin contains</a>.</p>
+<p>Jira stores dashboard gadget settings. Display preferences, saved queries and optional Worklog Pivot
+presets can remain in the browser. Users control copied text and downloaded files. Changes to site
+permissions do not remove previously exported copies.</p>
+
+<h3>Read-only Rovo agents</h3>
+<p>On Rovo-enabled sites, each agent’s read-only actions run in Forge as the viewer with the
+scopes listed above. Agents cannot edit Jira or Confluence or save pins.
+The public demos use fictional data and do not call Jira, Confluence or Rovo.</p>
 
 <h3>Handling untrusted input</h3>
-<p>Jira content is untrusted input: issue summaries, user names and field values can contain
-anything a user typed. Our controls at that boundary:</p>
-<ul>
-<li>Values from Jira are HTML-escaped before being written to the page, and text nodes are used
-in preference to markup wherever a value does not need formatting.</li>
-<li>JQL is built from validated components. Identifiers are matched against strict allowlist
-patterns and rejected if they do not match; free-text values are quoted and escaped rather than
-interpolated raw.</li>
-<li>Values interpolated into API paths and query strings are URL-encoded, and query lengths are
-bounded.</li>
-<li>CSV export follows RFC 4180 quoting and additionally defends against spreadsheet formula
-injection by prefixing values that begin with a formula lead character.</li>
-</ul>
+<p>Issue summaries, page titles, display names and field values can contain arbitrary user input.
+The apps use text nodes or escaped values for display. The Confluence audit validates space keys
+before building a CQL query. CSV exports quote fields and guard against spreadsheet formula injection.</p>
 
 <h3>Access and operations</h3>
 <ul>
@@ -207,16 +174,8 @@ updates, and Gatekeeper, XProtect and System Integrity Protection enabled.</li>
 </ul>
 
 <h2 id="compliance-posture">Compliance posture</h2>
-<p>We hold no SOC 2, ISO 27001 or comparable certification, and we have not completed a CAIQ.
-For a company of this size those would be documents rather than assurance, and we would rather
-be accurate about that. What does apply:</p>
-<ul>
-<li>Atlassian supplies Jira and Forge hosting; the app interface also executes in the viewer's
-browser. Atlassian's platform controls do not constitute a separate certification of these apps.</li>
-<li>Our app architecture does not send Jira report content to a vendor-operated backend.
-Operational metadata and messages sent to support are described in the privacy policy. This
-technical description makes no additional claim about legal roles or compliance certification.</li>
-</ul>
+<p>URSACORP holds no SOC 2 or ISO 27001 certification and has not completed a CAIQ.
+Atlassian’s platform controls do not independently certify URSACORP or its apps.</p>
 
 <h2 id="contact-and-review">Contact and review</h2>
 <ul>
@@ -225,7 +184,6 @@ technical description makes no additional claim about legal roles or compliance 
 <li>Atlassian: through the Marketplace partner service desk at
 <a href="https://ecosystem.atlassian.net/">ecosystem.atlassian.net</a>.</li>
 </ul>
-<p>This policy is reviewed at least annually, and after any incident of high severity or above.</p>
 </article>
 <nav class="side" aria-label="On this page">
 <strong>On this page</strong>
@@ -233,6 +191,7 @@ technical description makes no additional claim about legal roles or compliance 
 <a href="#handling-security-issues-and-incidents">Handling security issues and incidents</a>
 <a href="#vulnerability-management">Vulnerability management</a>
 <a href="#security-controls">Security controls</a>
+<a href="#app-scopes">App permissions and storage</a>
 <a href="#compliance-posture">Compliance posture</a>
 <a href="#contact-and-review">Contact and review</a>
 </nav>
@@ -242,7 +201,9 @@ technical description makes no additional claim about legal roles or compliance 
 <nav aria-label="App guides"><a href="/worklog-pivot/">Worklog Pivot</a>
 <a href="/epic-lens/">Epic Lens</a>
 <a href="/sprint-countdown/">Sprint Countdown</a>
-<a href="/issue-aging-chart/">Issue Aging Chart</a></nav>
+<a href="/issue-aging-chart/">Issue Aging Chart</a>
+<a href="/due-date-history/">Due Date History</a>
+<a href="/stale-page-audit/">Stale Page Audit</a></nav>
 <nav aria-label="Company"><span>URSACORP LLC · Yerevan, Armenia</span>
 <a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a>
 <a href="https://privacy.ursacorp.org/#atlassian">Privacy</a><a href="mailto:support@ursacorp.org">Support</a></nav>
