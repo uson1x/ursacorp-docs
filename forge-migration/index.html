@@ -3,47 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connect to Forge migration · URSACORP</title>
-<meta name="description" content="Fixed-scope Forge assessment, single-module pilot and read-only Rovo agent for Atlassian Marketplace partners.">
+<title>Runs on Atlassian Architecture Notes · URSACORP</title>
+<meta name="description" content="How URSACORP builds zero-egress Jira Cloud apps on Forge, runs read-only Rovo actions as the viewer and handles report data, preferences and CSV exports.">
+<link rel="canonical" href="https://docs.ursacorp.org/forge-migration/">
+<meta property="og:title" content="Runs on Atlassian Architecture Notes · URSACORP">
+<meta property="og:description" content="How URSACORP builds zero-egress Jira Cloud apps on Forge, runs read-only Rovo actions as the viewer and handles report data, preferences and CSV exports.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://docs.ursacorp.org/forge-migration/">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header class="mast"><div class="bound">
 <a class="wordmark" href="/"><svg width="33" height="35" viewBox="0 0 32 34" aria-hidden="true"><path fill="#1662ef" d="M1 2l8 4v14l7 4 7-4V6l8-4v22l-15 9-15-9z"/><path fill="#65a5ff" d="M12 0l8 4v13l-4 2-4-2z"/></svg>URSACORP</a>
-<nav aria-label="Main"><a href="/#apps">Jira apps</a><a href="/forge-migration/">Forge migration</a><a href="/security/">Security</a><a class="contact" href="mailto:support@ursacorp.org">Contact us ↗</a></nav>
+<nav aria-label="Main"><a href="/#apps">Jira apps</a><a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a></nav>
 </div></header>
 <main>
 <section class="intro"><div class="bound">
-<p class="eyebrow">URSACORP LLC · Migration services</p>
-<h1>Atlassian Connect → Forge</h1>
-<p class="lede">Find out what stands between your app and Runs on Atlassian eligibility. Migrate one module, compare it with Connect and decide whether to roll out further or add a read-only Rovo agent.</p>
-<a class="btn primary" href="mailto:support@ursacorp.org?subject=Forge%20Migration%20Assessment">Request a migration assessment ↗</a>
+<p class="eyebrow">Jira Cloud · Forge and Rovo</p>
+<h1>Runs on Atlassian Architecture Notes</h1>
+<p class="lede">URSACORP builds four Jira Cloud apps for the Atlassian Marketplace. Each reads Jira as the signed-in user. No URSACORP server receives the contents of a report.</p>
 </div></section>
-<section class="bound collection">
-<h2>Fixed-scope offers</h2>
-<div class="offers">
-<article class="offer"><strong>$750</strong><h3>Architecture &amp; Eligibility Assessment</h3>
-<p>We map your Connect modules, scopes, storage and outbound requests to Forge. You get a list of Runs on Atlassian blockers and a recommended pilot module.</p>
-<p>Full $750 credited toward the pilot.</p></article>
-<article class="offer"><strong>$2,900</strong><h3>Single-Module Forge Pilot</h3>
-<p>We port one agreed module, test viewer permissions and check fixture parity by running the same sample cases in Connect and Forge. You get the implementation, test results and a rollback plan.</p>
-<p>$2,150 remaining after the assessment credit.</p></article>
-<article class="offer"><strong>+$900</strong><h3>Read-Only Rovo Agent Add-on</h3>
-<p>Give the pilot module a conversational interface. We build one agent for an agreed query, check results against fixtures and verify it respects the viewer’s permissions.</p>
-<p>Requires a Rovo-enabled site.</p></article>
+<div class="bound doc">
+<article class="copy">
+<h2 id="data-flow">How an issue becomes a report</h2>
+<ol>
+<li><strong>Open a project page or dashboard gadget.</strong> Atlassian Forge hosts the interface. The viewer’s browser renders it inside Jira.</li>
+<li><strong>Read the permitted records.</strong> For example, Worklog Pivot uses the Forge bridge to request issues and worklogs from Jira. Read-only scopes limit the app. Jira also applies the viewer’s permissions, including worklog visibility restrictions.</li>
+<li><strong>Calculate in the browser.</strong> Worklog Pivot filters the entries by date and adds the seconds in memory. Downloading a CSV writes a copy to the viewer’s device.</li>
+</ol>
+<h2 id="egress">What zero egress means here</h2>
+<p>All four apps carry the Runs on Atlassian badge. Their Forge manifests declare no external egress permissions or remote services. The apps use no external analytics and no vendor database or Forge Storage for Jira records.</p>
+<p>Jira holds gadget configuration. The browser can retain display settings and, if the user chooses, Worklog Pivot rate presets. A downloaded CSV can contain sensitive data. Apply your organisation’s file-sharing rules to it.</p>
+<p>Atlassian provides operational metadata such as installations and usage. Information you choose to send to support is separate from app traffic.</p>
+<h2 id="rovo">How read-only Rovo actions work</h2>
+<p>On a Rovo-enabled site, a question such as “Which epics have unfinished sprint work?” can trigger a Forge action. It calls Jira as the viewer with <code>asUser().requestJira()</code> and the app’s existing read scopes. The action cannot edit estimates, move issues or log time.</p>
+<p>Two viewers can get different answers for the same sprint. Compare the underlying issues under the same Jira account when checking a result. The public demos use fictional records and local answers without calling Jira or Rovo.</p>
+<p>For product or security questions, email <a href="mailto:support@ursacorp.org">support@ursacorp.org</a>.</p>
+</article>
+<nav class="side" aria-label="On this page">
+<strong>On this page</strong>
+<a href="#data-flow">Report data flow</a>
+<a href="#egress">Zero egress</a>
+<a href="#rovo">Read-only Rovo</a>
+<a href="#demos">App demos</a>
+</nav>
 </div>
-<p class="note">The pilot covers one module. A full app rollout and historical data migration are outside this scope. Atlassian determines badge eligibility.</p>
-</section>
 <section class="bound collection">
-<h2>Our Forge apps in production</h2>
-<p>All four Jira Cloud apps carry the <strong>Runs on Atlassian</strong> badge. Try a demo with fictional data to see the reports and calculations.</p>
+<div class="section-head"><h2 id="demos">Explore the four app demos</h2></div>
 <div class="proof"><a href="/worklog-pivot/demo/"><svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#155ee3"/><g transform="translate(4 4)" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M5 6h2m4 0h8M5 12h2m4 0h6M5 18h2m4 0h4" stroke-width="3"/></g></svg>Worklog Pivot →</a><a href="/epic-lens/demo/"><svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#7243cd"/><g transform="translate(4 4)" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></g></svg>Epic Lens →</a><a href="/sprint-countdown/demo/"><svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#007f78"/><g transform="translate(4 4)" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 4V2m6 6 2-2m-8 4v4l3 2"/></g></svg>Sprint Countdown →</a><a href="/issue-aging-chart/demo/"><svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#d05a21"/><g transform="translate(4 4)" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 4v16h17"/><path d="M9 15h.01M11 9h.01M16 12h.01M19 5h.01" stroke-width="3.6"/></g></svg>Issue Aging Chart →</a></div>
-</section>
-<section class="bound strip">
-<div><h2>Which module would you move first?</h2>
-<p>Send a public listing or a short description of the module and its dependencies.</p></div>
-<a class="btn primary" href="mailto:support@ursacorp.org?subject=Forge%20Migration%20Assessment">support@ursacorp.org ↗</a>
 </section>
 </main>
 <footer class="bound site-foot">
@@ -52,8 +60,8 @@
 <a href="/sprint-countdown/">Sprint Countdown</a>
 <a href="/issue-aging-chart/">Issue Aging Chart</a></nav>
 <nav aria-label="Company"><span>URSACORP LLC · Yerevan, Armenia</span>
-<a href="/forge-migration/">Forge migration</a><a href="/security/">Security</a>
-<a href="https://privacy.ursacorp.org/#atlassian">Privacy</a><a href="mailto:support@ursacorp.org">Support</a></nav>
+<a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a>
+<a href="https://privacy.ursacorp.org/#atlassian">Privacy</a></nav>
 </footer>
 </body>
 </html>

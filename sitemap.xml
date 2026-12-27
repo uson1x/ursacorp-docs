@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://docs.ursacorp.org/</loc></url>
+  <url><loc>https://docs.ursacorp.org/epic-lens/</loc></url>
+  <url><loc>https://docs.ursacorp.org/epic-lens/demo/</loc></url>
+  <url><loc>https://docs.ursacorp.org/forge-migration/</loc></url>
+  <url><loc>https://docs.ursacorp.org/guides/</loc></url>
+  <url><loc>https://docs.ursacorp.org/guides/jira-aging-wip-cycle-time/</loc></url>
+  <url><loc>https://docs.ursacorp.org/guides/jira-sprint-epic-progress/</loc></url>
+  <url><loc>https://docs.ursacorp.org/guides/jira-sprint-working-days-countdown/</loc></url>
+  <url><loc>https://docs.ursacorp.org/guides/jira-worklog-csv-export/</loc></url>
+  <url><loc>https://docs.ursacorp.org/guides/tempo-alternative-runs-on-atlassian/</loc></url>
+  <url><loc>https://docs.ursacorp.org/issue-aging-chart/</loc></url>
+  <url><loc>https://docs.ursacorp.org/issue-aging-chart/demo/</loc></url>
+  <url><loc>https://docs.ursacorp.org/security/</loc></url>
+  <url><loc>https://docs.ursacorp.org/sprint-countdown/</loc></url>
+  <url><loc>https://docs.ursacorp.org/sprint-countdown/demo/</loc></url>
+  <url><loc>https://docs.ursacorp.org/worklog-pivot/</loc></url>
+  <url><loc>https://docs.ursacorp.org/worklog-pivot/demo/</loc></url>
+  <url><loc>https://docs.ursacorp.org/worklog-pivot/demo/walkthrough.html</loc></url>
+</urlset>

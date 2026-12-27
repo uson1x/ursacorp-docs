@@ -5,13 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Worklog Pivot — Documentation · URSACORP</title>
 <meta name="description" content="Group Jira worklogs by project or epic, apply the rates in effect when work was logged and compare the result with a sent invoice.">
+<link rel="canonical" href="https://docs.ursacorp.org/worklog-pivot/">
+<meta property="og:title" content="Worklog Pivot — Documentation · URSACORP">
+<meta property="og:description" content="Group Jira worklogs by project or epic, apply the rates in effect when work was logged and compare the result with a sent invoice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://docs.ursacorp.org/worklog-pivot/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Worklog Pivot",
+  "url": "https://docs.ursacorp.org/worklog-pivot/",
+  "description": "Group Jira worklogs by project or epic, apply the rates in effect when work was logged and compare the result with a sent invoice.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "softwareRequirements": "Jira Cloud",
+  "publisher": {
+    "@type": "Organization",
+    "name": "URSACORP LLC"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free for up to 10 users",
+      "url": "https://marketplace.atlassian.com/apps/4267615142/worklog-pivot",
+      "price": 0,
+      "priceCurrency": "USD",
+      "eligibleQuantity": {
+        "@type": "QuantitativeValue",
+        "maxValue": 10,
+        "unitText": "users"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Monthly price per user for sites with more than 10 users",
+      "url": "https://marketplace.atlassian.com/apps/4267615142/worklog-pivot",
+      "price": 0.32,
+      "priceCurrency": "USD",
+      "eligibleQuantity": {
+        "@type": "QuantitativeValue",
+        "minValue": 11,
+        "unitText": "users"
+      },
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": 0.32,
+        "priceCurrency": "USD",
+        "unitText": "user",
+        "billingDuration": "P1M"
+      }
+    }
+  ]
+}
+</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header class="mast"><div class="bound">
 <a class="wordmark" href="/"><svg width="33" height="35" viewBox="0 0 32 34" aria-hidden="true"><path fill="#1662ef" d="M1 2l8 4v14l7 4 7-4V6l8-4v22l-15 9-15-9z"/><path fill="#65a5ff" d="M12 0l8 4v13l-4 2-4-2z"/></svg>URSACORP</a>
-<nav aria-label="Main"><a href="/#apps">Jira apps</a><a href="/forge-migration/">Forge migration</a><a href="/security/">Security</a><a class="contact" href="mailto:support@ursacorp.org">Contact us ↗</a></nav>
+<nav aria-label="Main"><a href="/#apps">Jira apps</a><a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a><a class="contact" href="mailto:support@ursacorp.org">Support ↗</a></nav>
 </div></header>
 <main>
 <div class="intro"><div class="bound">
@@ -22,7 +76,7 @@
 <a class="btn primary" href="/worklog-pivot/demo/">Try live interactive demo →</a>
 <a class="btn" href="https://marketplace.atlassian.com/apps/4267615142/worklog-pivot">Install on Marketplace ↗</a>
 </div>
-<div class="tags"><span>Free up to 10 users</span><span>Runs on Atlassian</span><span>Read-only Rovo agent</span></div>
+<div class="tags"><span>Free up to 10 users · $0.32 per user/month for larger sites (USD)</span><span>Runs on Atlassian</span><span>Read-only Rovo agent</span></div>
 </div></div>
 <div class="bound doc">
 <article class="copy">
@@ -231,6 +285,7 @@ controls while keeping the single read-only <code>read:jira-work</code> scope an
 
 <h2 id="support">Support</h2>
 <p><a href="mailto:support@ursacorp.org">support@ursacorp.org</a></p>
+<p class="note">Related reading · <a href="/guides/jira-worklog-csv-export/">Worklog CSV guide</a> · <a href="/guides/tempo-alternative-runs-on-atlassian/">Compare worklog reporting apps</a></p>
 </article>
 <nav class="side" aria-label="On this page">
 <strong>On this page</strong>
@@ -250,7 +305,7 @@ controls while keeping the single read-only <code>read:jira-work</code> scope an
 <a href="/sprint-countdown/">Sprint Countdown</a>
 <a href="/issue-aging-chart/">Issue Aging Chart</a></nav>
 <nav aria-label="Company"><span>URSACORP LLC · Yerevan, Armenia</span>
-<a href="/forge-migration/">Forge migration</a><a href="/security/">Security</a>
+<a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a>
 <a href="https://privacy.ursacorp.org/#atlassian">Privacy</a><a href="mailto:support@ursacorp.org">Support</a></nav>
 </footer>
 </body>

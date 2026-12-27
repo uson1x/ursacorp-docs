@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jira aging WIP and 30/60/90-day cycle-time percentiles · URSACORP</title>
+<meta name="description" content="Compare aging work in progress with completed Jira issues. Calculate DST-safe age from the changelog and use p50, p70, p85 and p95 at standup.">
+<link rel="canonical" href="https://docs.ursacorp.org/guides/jira-aging-wip-cycle-time/">
+<meta property="og:title" content="Jira aging WIP and 30/60/90-day cycle-time percentiles · URSACORP">
+<meta property="og:description" content="Compare aging work in progress with completed Jira issues. Calculate DST-safe age from the changelog and use p50, p70, p85 and p95 at standup.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://docs.ursacorp.org/guides/jira-aging-wip-cycle-time/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="mast"><div class="bound">
+<a class="wordmark" href="/"><svg width="33" height="35" viewBox="0 0 32 34" aria-hidden="true"><path fill="#1662ef" d="M1 2l8 4v14l7 4 7-4V6l8-4v22l-15 9-15-9z"/><path fill="#65a5ff" d="M12 0l8 4v13l-4 2-4-2z"/></svg>URSACORP</a>
+<nav aria-label="Main"><a href="/#apps">Jira apps</a><a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a><a class="contact" href="mailto:support@ursacorp.org">Support ↗</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="bound">
+<p class="eyebrow"><a href="/guides/">Jira Cloud guides</a> / Flow metrics</p>
+<h1>How to Spot Stuck Jira Issues Before Standup Using 30/60/90-Day Cycle-Time Percentiles</h1>
+<p class="lede">Start with the oldest open items above your team’s 85th percentile. Check when each first entered In Progress, then ask what would move it forward today.</p>
+</div></div>
+<div class="bound doc">
+<article class="copy">
+<h2 id="scope">Control Chart or aging WIP?</h2>
+<p>Jira’s native Control Chart helps you examine how long issues spent in selected workflow columns, how widely those times vary and how they changed over time. For standup, you need a list of work still in progress along with a comparison against finished work of the same kind.</p>
+<p>Start with this JQL for open work. Keep old items in the result even when you use only the last 30 days of completions for comparison.</p>
+<pre><code>project = ENG AND statusCategory = "In Progress"
+AND issuetype = Story</code></pre>
+<p>Use the same project, issue type and permissions for the completed cohort. If the Control Chart omits waiting columns but your age includes time waiting for review, the two measures will differ.</p>
+<h2 id="clock">Calculate age from the changelog</h2>
+<ol>
+<li>Read every page of <code>GET /rest/api/3/issue/{issueIdOrKey}/changelog</code>. Order changes by timestamp. Map status IDs to status categories, since both “Coding” and “Review” can belong to In Progress.</li>
+<li>Find the first transition into the In Progress category. Moving from Coding to Review does not restart this clock. Flag missing history for review instead of substituting the issue creation date.</li>
+<li>For open issues, subtract that start instant from now. For completed issues, subtract it from the transition into Done. For reopened work, document a consistent rule, such as first start through final completion, including the time between cycles.</li>
+</ol>
+<p>Parse each timestamp with its offset before subtraction. For example, <code>2026-03-07T12:00:00-05:00</code> is 17:00 UTC and <code>2026-03-08T12:00:00-04:00</code> is 16:00 UTC the next day. The elapsed time across this daylight-saving change is <strong>23 hours</strong>, or 0.958 days.</p>
+<pre><code>elapsedDays = (endUtcMillis - startUtcMillis) / 86_400_000</code></pre>
+<p>Keep fractional days through the comparison. Rounding both timestamps to local dates first hides the missing hour. This measure includes nights and weekends.</p>
+<h2 id="window">Choose 30, 60 or 90 days</h2>
+<p>Use the completion date to select the baseline. Start with 30 days for a busy team after a workflow change. Widen to 60 or 90 days if there are too few comparable completions. Avoid mixing an old process with a new one just to increase the count.</p>
+<p>Suppose the sorted cycle times of ten completed stories are <code>1, 2, 2, 3, 3, 4, 5, 6, 8, 12</code> days. With linear interpolation, p85 is at zero-based position <code>0.85 × (10 − 1) = 7.65</code>, between 6 and 8 days.</p>
+<div class="wrap"><table>
+<caption>Comparison for an open story aged 9 days</caption>
+<thead><tr><th>p50</th><th>p70</th><th>p85</th><th>p95</th></tr></thead>
+<tbody><tr><td>3.5 days</td><td>5.3 days</td><td>7.3 days</td><td>10.2 days</td></tr></tbody>
+</table></div>
+<h2 id="standup">Turn a flag into a standup question</h2>
+<p>The 9-day story is above p85 and below p95. Open its history. If it entered Review four days ago, ask “Who can review this today?” A percentile describes completed work. It cannot tell you the probability of finishing this issue tomorrow.</p>
+<p class="note">The free <strong>Issue Aging Chart</strong> shows the first transition and sample count. With fewer than five completed issues it leaves dots neutral. Even with ten observations, one unusually long story can move p95 substantially.</p>
+</article>
+<nav class="side" aria-label="On this page">
+<strong>On this page</strong>
+<a href="#scope">Control Chart or aging WIP?</a>
+<a href="#clock">Calculate age from the changelog</a>
+<a href="#window">Choose 30, 60 or 90 days</a>
+<a href="#standup">Turn a flag into a standup question</a>
+<a href="#demo">Try Issue Aging Chart</a>
+</nav>
+</div>
+<section class="bound strip" id="demo">
+<div><h2>Try Issue Aging Chart for free</h2>
+<p>Explore fictional data without a Jira login. <a href="/issue-aging-chart/">Read the app documentation</a>.</p></div>
+<div class="actions">
+<a class="btn primary" href="https://docs.ursacorp.org/issue-aging-chart/demo/">Open Issue Aging Chart demo →</a>
+<a class="btn" href="https://marketplace.atlassian.com/apps/2309205050/issue-aging-chart">View on Marketplace ↗</a>
+</div>
+</section>
+</main>
+<footer class="bound site-foot">
+<nav aria-label="App guides"><a href="/worklog-pivot/">Worklog Pivot</a>
+<a href="/epic-lens/">Epic Lens</a>
+<a href="/sprint-countdown/">Sprint Countdown</a>
+<a href="/issue-aging-chart/">Issue Aging Chart</a></nav>
+<nav aria-label="Company"><span>URSACORP LLC · Yerevan, Armenia</span>
+<a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a>
+<a href="https://privacy.ursacorp.org/#atlassian">Privacy</a><a href="mailto:support@ursacorp.org">Support</a></nav>
+</footer>
+</body>
+</html>

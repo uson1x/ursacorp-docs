@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jira Cloud sprint progress by epic and story points · URSACORP</title>
+<meta name="description" content="Group one Jira Cloud sprint by parent epic. Calculate done issues and estimated points side by side, including missing estimates and a No epic group.">
+<link rel="canonical" href="https://docs.ursacorp.org/guides/jira-sprint-epic-progress/">
+<meta property="og:title" content="Jira Cloud sprint progress by epic and story points · URSACORP">
+<meta property="og:description" content="Group one Jira Cloud sprint by parent epic. Calculate done issues and estimated points side by side, including missing estimates and a No epic group.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://docs.ursacorp.org/guides/jira-sprint-epic-progress/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="mast"><div class="bound">
+<a class="wordmark" href="/"><svg width="33" height="35" viewBox="0 0 32 34" aria-hidden="true"><path fill="#1662ef" d="M1 2l8 4v14l7 4 7-4V6l8-4v22l-15 9-15-9z"/><path fill="#65a5ff" d="M12 0l8 4v13l-4 2-4-2z"/></svg>URSACORP</a>
+<nav aria-label="Main"><a href="/#apps">Jira apps</a><a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a><a class="contact" href="mailto:support@ursacorp.org">Support ↗</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="bound">
+<p class="eyebrow"><a href="/guides/">Jira Cloud guides</a> / Sprint reporting</p>
+<h1>Tracking Active Sprint Progress by Epic and Story Points in Jira Cloud</h1>
+<p class="lede">An epic can show 100% of its estimated points done while a release blocker is still open. Report done issues, done points and missing estimates together for each epic in the active sprint.</p>
+</div></div>
+<div class="bound doc">
+<article class="copy">
+<h2 id="scope">Start with one sprint on one board</h2>
+<p>The active board shows where work sits in the workflow. The backlog helps you plan work across sprints. An epic can span several sprints, so counting all of its children answers a different question from “What is left in this sprint?”</p>
+<ol>
+<li>Identify the board filter and the active sprint ID. With parallel sprints, <code>sprint in openSprints()</code> can include more than the sprint you meant. Pick the exact ID.</li>
+<li>In advanced search, combine the saved board filter with that sprint. Replace both example IDs below. Clear temporary quick filters when comparing the result to the board.</li>
+<li>Display Key, Parent, Issue Type, Status and the estimate field used by this board. Export these columns to CSV if you are building a spreadsheet. Check whether your project uses Story Points or Story point estimate.</li>
+</ol>
+<pre><code>filter = 12000 AND sprint = 42 ORDER BY key ASC</code></pre>
+<p>Take a snapshot at sprint start if you also need to measure scope changes. A query against today’s sprint membership cannot tell you which items were added after planning.</p>
+<h2 id="rollup">Group by epic without losing work</h2>
+<p>Use the epic key as the grouping field. A subtask’s immediate parent may be a story. Follow that story to its epic when including subtasks, and avoid counting the same estimate at both levels. For a simple report, count standard-level issues only and review subtasks separately.</p>
+<p>Keep parentless tickets in a <strong>No epic</strong> group. Investigate inaccessible parents separately before assuming a link is missing. For this example, count issues in the Done status category as complete. Check the board’s rightmost column mapping if the sprint report disagrees.</p>
+<div class="wrap"><table>
+<caption>One sprint with six standard-level issues</caption>
+<thead><tr><th>Group</th><th>Done / issues</th><th>Done / points</th><th>Unestimated</th></tr></thead>
+<tbody>
+<tr><th scope="row">Checkout</th><td>2 / 3</td><td>8 / 8</td><td>1</td></tr>
+<tr><th scope="row">Search</th><td>1 / 2</td><td>3 / 8</td><td>0</td></tr>
+<tr><th scope="row">No epic</th><td>0 / 1</td><td>0 / 2</td><td>0</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Sprint</th><td>3 / 6</td><td>11 / 18</td><td>1</td></tr></tfoot>
+</table></div>
+<h2 id="math">Check the two denominators</h2>
+<ul>
+<li><strong>Issue progress</strong> divides the number done by all in-scope issues, including those without points. Here that is 3 of 6, or 50%.</li>
+<li><strong>Point progress</strong> divides the sum of completed estimates by the sum of all estimates. Here that is 11 of 18, or about 61%. Sum the points across groups before dividing. Averaging epic percentages gives small epics too much weight.</li>
+<li><strong>Missing estimates</strong> count blank values. An explicit zero is an estimate. If a group has zero total points, show “no points to compare” and use its issue count.</li>
+</ul>
+<h2 id="review">What to review before standup</h2>
+<p>Checkout has two completed tickets worth 5 and 3 points. Its third ticket has no estimate and is still open. Ask whether it blocks release. Then check whether the two-point No epic ticket belongs to an epic or is intentional support work.</p>
+<p>In <strong>Epic Lens</strong>, group by epic, switch between Issues and Story Points and check the unestimated badge. Filter by assignee and compare visible progress with the full sprint. If the app falls back to open project work because it found no active sprint, resolve that scope difference before reporting.</p>
+<p>Compare the unfinished work with <a href="/guides/jira-sprint-working-days-countdown/">working days left in the sprint</a>.</p>
+</article>
+<nav class="side" aria-label="On this page">
+<strong>On this page</strong>
+<a href="#scope">Start with one sprint on one board</a>
+<a href="#rollup">Group by epic without losing work</a>
+<a href="#math">Check the two denominators</a>
+<a href="#review">What to review before standup</a>
+<a href="#demo">Try Epic Lens</a>
+</nav>
+</div>
+<section class="bound strip" id="demo">
+<div><h2>Try Epic Lens</h2>
+<p>Explore fictional data without a Jira login. <a href="/epic-lens/">Read the app documentation</a>.</p></div>
+<div class="actions">
+<a class="btn primary" href="https://docs.ursacorp.org/epic-lens/demo/">Open Epic Lens demo →</a>
+<a class="btn" href="https://marketplace.atlassian.com/apps/708763349/epic-lens">View on Marketplace ↗</a>
+</div>
+</section>
+</main>
+<footer class="bound site-foot">
+<nav aria-label="App guides"><a href="/worklog-pivot/">Worklog Pivot</a>
+<a href="/epic-lens/">Epic Lens</a>
+<a href="/sprint-countdown/">Sprint Countdown</a>
+<a href="/issue-aging-chart/">Issue Aging Chart</a></nav>
+<nav aria-label="Company"><span>URSACORP LLC · Yerevan, Armenia</span>
+<a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a>
+<a href="https://privacy.ursacorp.org/#atlassian">Privacy</a><a href="mailto:support@ursacorp.org">Support</a></nav>
+</footer>
+</body>
+</html>

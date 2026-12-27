@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jira sprint working days left excluding weekends and holidays · URSACORP</title>
+<meta name="description" content="Count working dates and partial days until a Jira sprint ends. Remove weekends and team holidays once, then check the time actually available for review.">
+<link rel="canonical" href="https://docs.ursacorp.org/guides/jira-sprint-working-days-countdown/">
+<meta property="og:title" content="Jira sprint working days left excluding weekends and holidays · URSACORP">
+<meta property="og:description" content="Count working dates and partial days until a Jira sprint ends. Remove weekends and team holidays once, then check the time actually available for review.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://docs.ursacorp.org/guides/jira-sprint-working-days-countdown/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="mast"><div class="bound">
+<a class="wordmark" href="/"><svg width="33" height="35" viewBox="0 0 32 34" aria-hidden="true"><path fill="#1662ef" d="M1 2l8 4v14l7 4 7-4V6l8-4v22l-15 9-15-9z"/><path fill="#65a5ff" d="M12 0l8 4v13l-4 2-4-2z"/></svg>URSACORP</a>
+<nav aria-label="Main"><a href="/#apps">Jira apps</a><a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a><a class="contact" href="mailto:support@ursacorp.org">Support ↗</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="bound">
+<p class="eyebrow"><a href="/guides/">Jira Cloud guides</a> / Sprint planning</p>
+<h1>Counting Working Days Left in a Jira Sprint (Excluding Weekends and Team Holidays)</h1>
+<p class="lede">It’s Thursday at 15:00. The sprint ends Tuesday at 12:00 and Monday is a team holiday. A calendar countdown shows 4 days and 21 hours. With a 09:00–17:00 schedule, only 13 working hours remain.</p>
+</div></div>
+<div class="bound doc">
+<article class="copy">
+<h2 id="example">Where did the time go?</h2>
+<p>Use one team time zone and assume no clock change over this weekend. The team has three dates with some working time left, but Friday is the only full day. This example assumes a continuous eight-hour shift.</p>
+<div class="wrap"><table>
+<caption>Thursday 15:00 to Tuesday 12:00, local time</caption>
+<thead><tr><th>Date</th><th>Time available</th><th>Hours</th></tr></thead>
+<tbody>
+<tr><th scope="row">Thursday, May 21, 2026</th><td>15:00–17:00</td><td>2</td></tr>
+<tr><th scope="row">Friday, May 22</th><td>09:00–17:00</td><td>8</td></tr>
+<tr><th scope="row">Saturday and Sunday</th><td>Weekend</td><td>0</td></tr>
+<tr><th scope="row">Monday, May 25</th><td>Team holiday</td><td>0</td></tr>
+<tr><th scope="row">Tuesday, May 26</th><td>09:00–12:00</td><td>3</td></tr>
+</tbody>
+<tfoot><tr><th colspan="2">Time within scheduled hours</th><td>13</td></tr></tfoot>
+</table></div>
+<p>If review takes a full day and the approver is away Friday, a Tuesday noon deadline is already at risk. Agree on a backup reviewer on Thursday.</p>
+<h2 id="calendar">Count eligible dates once</h2>
+<ol>
+<li><strong>Check the target.</strong> Open the active sprint on the intended Scrum board. Record the sprint name, planned end date, time and offset. For parallel sprints verify the selected sprint. If the end time has passed, report overdue.</li>
+<li><strong>Choose the team calendar.</strong> Convert now and the deadline into the same time zone. Make a set of local holiday dates such as <code>2026-05-25</code>. Include an observed weekday off if that is when the team actually takes leave.</li>
+<li><strong>Walk through local dates.</strong> Start with today and stop before the deadline instant. Skip a date if it is a weekend <em>or</em> in the holiday set. A Saturday holiday and a duplicate entry each remove no extra time.</li>
+<li><strong>Clip the first and last date.</strong> Count only dates that overlap the remaining interval. A sprint ending Tuesday at 00:00 gives you no Tuesday time. Advance to the next local midnight each time, since daylight saving can make a local day shorter or longer than 24 hours.</li>
+</ol>
+<h2 id="hours">Separate a countdown from capacity</h2>
+<p>A countdown that excludes non-working dates still includes nights on eligible dates. In this example that leaves 9 hours on Thursday, 24 on Friday and 12 on Tuesday, or <strong>45 hours</strong>. To calculate scheduled time, intersect each eligible day’s shift with the remaining interval.</p>
+<pre><code>start = max(now, shiftStart)
+end   = min(sprintDeadline, shiftEnd)
+hours = max(0, end - start) in hours</code></pre>
+<p>Sum those overlaps to get the 13 hours above. Subtract breaks, meetings and individual leave separately. For a handoff across time zones, check the overlap between the people who need to be present.</p>
+<h2 id="gadget">Verify the countdown on a Jira dashboard</h2>
+<p>Add <strong>Sprint Countdown</strong>, select the Scrum board and confirm the sprint name. Switch from Calendar to Working Days and add holidays as <code>YYYY-MM-DD</code>. Test one full weekday inside the interval, then a weekend date. Only the weekday should shorten the countdown. The sprint deadline stays fixed.</p>
+<p>Check the freshness indicator after a sprint edit. The timer ticks locally between Jira refreshes. Compare the remaining window with the <a href="/guides/jira-sprint-epic-progress/">unfinished issues by epic</a>, especially work that still needs review.</p>
+</article>
+<nav class="side" aria-label="On this page">
+<strong>On this page</strong>
+<a href="#example">Where did the time go?</a>
+<a href="#calendar">Count eligible dates once</a>
+<a href="#hours">Separate a countdown from capacity</a>
+<a href="#gadget">Verify the countdown on a Jira dashboard</a>
+<a href="#demo">Try Sprint Countdown</a>
+</nav>
+</div>
+<section class="bound strip" id="demo">
+<div><h2>Try Sprint Countdown</h2>
+<p>Explore fictional data without a Jira login. <a href="/sprint-countdown/">Read the app documentation</a>.</p></div>
+<div class="actions">
+<a class="btn primary" href="https://docs.ursacorp.org/sprint-countdown/demo/">Open Sprint Countdown demo →</a>
+<a class="btn" href="https://marketplace.atlassian.com/apps/4016900918/sprint-countdown">View on Marketplace ↗</a>
+</div>
+</section>
+</main>
+<footer class="bound site-foot">
+<nav aria-label="App guides"><a href="/worklog-pivot/">Worklog Pivot</a>
+<a href="/epic-lens/">Epic Lens</a>
+<a href="/sprint-countdown/">Sprint Countdown</a>
+<a href="/issue-aging-chart/">Issue Aging Chart</a></nav>
+<nav aria-label="Company"><span>URSACORP LLC · Yerevan, Armenia</span>
+<a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a>
+<a href="https://privacy.ursacorp.org/#atlassian">Privacy</a><a href="mailto:support@ursacorp.org">Support</a></nav>
+</footer>
+</body>
+</html>

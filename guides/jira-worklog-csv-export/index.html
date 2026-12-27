@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export Jira Cloud worklogs across projects to CSV · URSACORP</title>
+<meta name="description" content="Use worklogDate to find issues, then filter individual Jira Cloud worklogs by start time. Check pagination, time zones and raw CSV totals across projects.">
+<link rel="canonical" href="https://docs.ursacorp.org/guides/jira-worklog-csv-export/">
+<meta property="og:title" content="Export Jira Cloud worklogs across projects to CSV · URSACORP">
+<meta property="og:description" content="Use worklogDate to find issues, then filter individual Jira Cloud worklogs by start time. Check pagination, time zones and raw CSV totals across projects.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://docs.ursacorp.org/guides/jira-worklog-csv-export/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="mast"><div class="bound">
+<a class="wordmark" href="/"><svg width="33" height="35" viewBox="0 0 32 34" aria-hidden="true"><path fill="#1662ef" d="M1 2l8 4v14l7 4 7-4V6l8-4v22l-15 9-15-9z"/><path fill="#65a5ff" d="M12 0l8 4v13l-4 2-4-2z"/></svg>URSACORP</a>
+<nav aria-label="Main"><a href="/#apps">Jira apps</a><a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a><a class="contact" href="mailto:support@ursacorp.org">Support ↗</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="bound">
+<p class="eyebrow"><a href="/guides/">Jira Cloud guides</a> / Worklog reporting</p>
+<h1>How to Export Accurate Jira Cloud Worklogs Across Multiple Projects to CSV (and Why Native JQL Overcounts)</h1>
+<p class="lede">For a March invoice, sum the seconds on worklogs that started in March. Jira’s worklogDate filter finds issues. Adding the Time Spent column from those issues can include hours from February and April.</p>
+</div></div>
+<div class="bound doc">
+<article class="copy">
+<h2 id="jql">Why the issue export overcounts</h2>
+<p>Suppose you need March 2026 hours for ENG and OPS. Start with this JQL in advanced issue search.</p>
+<pre><code>project IN (ENG, OPS)
+AND worklogDate &gt;= "2026-03-01"
+AND worklogDate &lt; "2026-04-01"</code></pre>
+<p>Each result is an issue. The date conditions do not trim its worklogs or recalculate its lifetime <strong>Time Spent</strong>. Even separate conditions on date and author can match different entries on the same issue. An assignee filter checks who owns the issue, which can be a different person from the author of the worklog.</p>
+<div class="wrap"><table>
+<caption>Example with all entries visible in the reporting time zone</caption>
+<thead><tr><th>Issue</th><th>Logged entries</th><th>Time Spent</th><th>March only</th></tr></thead>
+<tbody>
+<tr><td>ENG-17</td><td>Feb 28 · 4h<br>Mar 2 · 1h</td><td>5h</td><td>1h</td></tr>
+<tr><td>OPS-4</td><td>Mar 31 · 2h<br>Apr 1 · 3h</td><td>5h</td><td>2h</td></tr>
+</tbody>
+<tfoot><tr><th colspan="2">Total</th><td>10h</td><td><strong>3h</strong></td></tr></tfoot>
+</table></div>
+<h2 id="rest">Export individual entries with the Jira Cloud REST API</h2>
+<ol>
+<li><strong>Set the reporting time zone.</strong> Build two instants from local midnight on March 1 and April 1 in that zone. If Jira’s date search uses a different zone, widen the candidate dates or use just the project clause for a full check. A missed issue cannot be recovered by filtering its entries later.</li>
+<li><strong>Page through the issues.</strong> Send the JQL to <code>POST /rest/api/3/search/jql</code> with <code>fields</code> set to <code>["project"]</code>. Pass each returned <code>nextPageToken</code> in the next request until the last page. Keep the issue ID, key and project key.</li>
+<li><strong>Page through each issue’s worklogs.</strong> Use <code>GET /rest/api/3/issue/{issueIdOrKey}/worklog?startAt=0&amp;maxResults=100</code>. Advance by the number of worklogs actually returned until you reach <code>total</code>. The embedded worklog list in issue search can be incomplete. Treat an unexpected empty page or failed request as an incomplete export.</li>
+<li><strong>Filter each entry.</strong> Parse <code>started</code> with its UTC offset. Include it if <code>start ≤ started &lt; end</code>. Use <code>author.accountId</code> for an author filter. Neither the creation date nor the last edit determines when the work happened. Under this rule an entry crossing midnight belongs entirely to its start date.</li>
+<li><strong>Write one CSV row per unique issue ID and worklog ID pair.</strong> Keep integer <code>timeSpentSeconds</code> until the final sum. Quote fields containing commas, quotes or line breaks and double embedded quotes. Avoid free-text comments unless you need them.</li>
+</ol>
+<pre><code>project,issue,issueId,worklogId,authorId,started,timeSpentSeconds
+ENG,ENG-17,10117,501,a1,2026-03-02T09:00:00Z,3600
+OPS,OPS-4,10204,502,a2,2026-03-31T14:00:00Z,7200</code></pre>
+<p>For request and response fields, see Atlassian’s <a href="https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-search/">issue search</a> and <a href="https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-worklogs/">issue worklog</a> references.</p>
+<h2 id="audit">Reconcile the CSV before billing</h2>
+<p>In the example, four entries were read, two were excluded and two were exported. The raw sum is 10,800 seconds, or 3 hours. Compare the raw sum with the project subtotals before rounding. Check one issue on each date boundary in Jira under the exporting account. Restricted worklogs can be absent even when the issue is visible.</p>
+<p>For a repeatable report in <strong>Worklog Pivot</strong>, choose <strong>Multiple projects</strong>, select ENG and OPS, set March 1 through March 31 and choose <strong>Projects</strong> under Columns. Check the footer time zone and entry counts, then export raw worklogs. The billing demo uses fictional data.</p>
+<p class="note">Worklog Pivot reads up to 2,000 issues per report and 10,000 entries per issue. Split a truncated report by project or date. For an issue at the entry cap, check the full worklog endpoint separately. The per-issue cap has no separate warning.</p>
+<p>Need approvals as well as an export? <a href="/guides/tempo-alternative-runs-on-atlassian/">Compare worklog reporting tools</a>.</p>
+</article>
+<nav class="side" aria-label="On this page">
+<strong>On this page</strong>
+<a href="#jql">Why the issue export overcounts</a>
+<a href="#rest">Export individual entries with the Jira Cloud REST API</a>
+<a href="#audit">Reconcile the CSV before billing</a>
+<a href="#demo">Try Worklog Pivot</a>
+</nav>
+</div>
+<section class="bound strip" id="demo">
+<div><h2>Try Worklog Pivot</h2>
+<p>Explore fictional data without a Jira login. <a href="/worklog-pivot/">Read the app documentation</a>.</p></div>
+<div class="actions">
+<a class="btn primary" href="https://docs.ursacorp.org/worklog-pivot/demo/">Open Worklog Pivot demo →</a>
+<a class="btn" href="https://marketplace.atlassian.com/apps/4267615142/worklog-pivot">View on Marketplace ↗</a>
+</div>
+</section>
+</main>
+<footer class="bound site-foot">
+<nav aria-label="App guides"><a href="/worklog-pivot/">Worklog Pivot</a>
+<a href="/epic-lens/">Epic Lens</a>
+<a href="/sprint-countdown/">Sprint Countdown</a>
+<a href="/issue-aging-chart/">Issue Aging Chart</a></nav>
+<nav aria-label="Company"><span>URSACORP LLC · Yerevan, Armenia</span>
+<a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a>
+<a href="https://privacy.ursacorp.org/#atlassian">Privacy</a><a href="mailto:support@ursacorp.org">Support</a></nav>
+</footer>
+</body>
+</html>

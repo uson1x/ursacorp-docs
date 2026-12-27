@@ -19,8 +19,11 @@ picker icons in apps that are under review.
 
 ```
 index.html                    portfolio and browser demos
-forge-migration/index.html    Connect to Forge assessment and pilot
+forge-migration/index.html    Runs on Atlassian architecture notes
+guides/index.html             Jira Cloud admin guides
+guides/<topic>/index.html     worklogs, app comparison, aging and sprint reporting
 security/index.html           security policy
+robots.txt, sitemap.xml       crawler directives and all canonical HTML URLs
 <app>/demo/index.html         fictional interactive sample data
 issue-aging-chart/index.html
 epic-lens/index.html
@@ -36,9 +39,11 @@ The published site needs no build step or external runtime libraries. The Epic L
 Sprint Countdown and Issue Aging Chart demos each run from a single HTML file.
 The Worklog Pivot playground also uses local CSS and JavaScript.
 
-- Run `node scripts/verify-site.mjs` with Node 22.17+ and a locally available
-  `parse5` package for HTML parsing, internal links, fragment targets, script
-  syntax and resource checks. The validator is a development tool only.
+- Run `node scripts/verify-site.mjs` with Node 22.17+ and locally available
+  `parse5` and `saxes` packages. This offline check covers HTML, internal links,
+  fragment targets, script syntax, resource references, canonical and Open Graph
+  metadata, app JSON-LD, robots.txt and sitemap coverage. Add each new page
+  to the sitemap and link it from another page. Both parsers are for QA only.
 - Run `node scripts/verify-playground.mjs --browser-only` with Node 22.17+ and
   local Chromium for Worklog Pivot UI and download tests. Set `PLAYGROUND_QA`
   to a PNG path to keep the screenshot. The default full suite additionally

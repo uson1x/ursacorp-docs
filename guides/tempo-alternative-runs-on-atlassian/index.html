@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempo vs. zero-egress Jira Cloud worklog reporting · URSACORP</title>
+<meta name="description" content="Compare Tempo, SolDevelo, Clockwork and Worklog Pivot at 100 Jira Cloud users. Decide whether you need approvals, timers or a read-only CSV report.">
+<link rel="canonical" href="https://docs.ursacorp.org/guides/tempo-alternative-runs-on-atlassian/">
+<meta property="og:title" content="Tempo vs. zero-egress Jira Cloud worklog reporting · URSACORP">
+<meta property="og:description" content="Compare Tempo, SolDevelo, Clockwork and Worklog Pivot at 100 Jira Cloud users. Decide whether you need approvals, timers or a read-only CSV report.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://docs.ursacorp.org/guides/tempo-alternative-runs-on-atlassian/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="mast"><div class="bound">
+<a class="wordmark" href="/"><svg width="33" height="35" viewBox="0 0 32 34" aria-hidden="true"><path fill="#1662ef" d="M1 2l8 4v14l7 4 7-4V6l8-4v22l-15 9-15-9z"/><path fill="#65a5ff" d="M12 0l8 4v13l-4 2-4-2z"/></svg>URSACORP</a>
+<nav aria-label="Main"><a href="/#apps">Jira apps</a><a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a><a class="contact" href="mailto:support@ursacorp.org">Support ↗</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="bound">
+<p class="eyebrow"><a href="/guides/">Jira Cloud guides</a> / App comparison</p>
+<h1>Zero-Egress Jira Cloud Worklog Reporting: When You Need Tempo vs. a Lightweight Runs on Atlassian App</h1>
+<p class="lede">If managers must approve timesheets before finance closes the month, start with Tempo. If your team already logs time in Jira and finance needs a project-by-author CSV, test a read-only pivot first.</p>
+</div></div>
+<div class="bound doc">
+<article class="copy">
+<h2 id="cost">What does reporting cost at 100 users?</h2>
+<p>This December 2026 comparison uses public price examples for a Jira Cloud site with 100 licensed users, billed monthly in USD. Compare the same site size across apps, even if only two people run reports. URSACORP publishes Worklog Pivot.</p>
+<div class="wrap"><table>
+<caption>Monthly app cost for a 100-user site</caption>
+<thead><tr><th>Product</th><th>USD/month</th><th>What to test first</th></tr></thead>
+<tbody>
+<tr><th scope="row">Tempo Timesheets</th><td>$599</td><td>Can a lead review, reject and approve a team’s timesheets?</td></tr>
+<tr><th scope="row">Worklogs by SolDevelo</th><td>$40</td><td>Can your team reproduce its usual time report and grouping?</td></tr>
+<tr><th scope="row">Clockwork</th><td>$130</td><td>Do timers fit how people record time during the day?</td></tr>
+<tr><th scope="row">Worklog Pivot</th><td>$32</td><td>Do Jira worklogs reconcile with the invoice by project and rate?</td></tr>
+</tbody>
+</table></div>
+<p><strong>$567 less per month, about 95% below Tempo</strong> in this example. The calculation is <code>($599 − $32) / $599 = 94.66%</code>. Against SolDevelo the difference is $8 per month. Worklog Pivot is free for up to 10 users. At 100 users the rate is $0.32 per user per month.</p>
+<p>Check the current edition, user tier, billing period and applicable taxes in the <a href="https://marketplace.atlassian.com/">Atlassian Marketplace</a> before buying. Other Tempo products and the cost of changing a workflow are outside the calculation.</p>
+<h2 id="workflow">When Tempo is worth keeping</h2>
+<p>Run through last month’s close. Who submitted a timesheet? Who signed off? What happened when a contractor corrected an entry after approval? If you rely on Tempo’s approval process, account structure or downstream integrations, keep that workflow in the decision. A CSV of the latest visible Jira entries cannot reconstruct an approval trail.</p>
+<p>If the recurring problem is that people forget to log time, evaluate time capture and reminders first. A read-only report cannot create missing worklogs. If the work is already logged but the invoice is wrong, inspect the entry dates, authors and rate changes before changing tools.</p>
+<h2 id="egress">What to check for zero egress</h2>
+<p>Look for the <strong>Runs on Atlassian</strong> badge on the exact listing and review the permissions and data handling for your intended use. Check each product independently. Price alone tells you nothing about where data goes.</p>
+<p>Worklog Pivot reads Jira as the viewer and computes the pivot in the browser. Its Forge manifest declares no external egress. Optional rate presets can remain in the browser and downloaded files are in your custody. See the <a href="/forge-migration/">architecture notes</a>.</p>
+<h2 id="test">Test one closed billing period</h2>
+<ol>
+<li>Use two projects, one author who spans both, a mid-month rate change and an issue with entries outside the month.</li>
+<li>Run the <a href="/guides/jira-worklog-csv-export/">entry-level CSV check</a> as the same user, with the same time zone. Compare seconds before prices.</li>
+<li>Apply the rates effective on each work date. Check one entry on each side of the change against the sent invoice. Investigate any unmatched rates or missing worklogs.</li>
+<li>If the numbers match, ask the approver whether the report contains the evidence needed to close the month. Keep the existing approval system if that step still depends on it.</li>
+</ol>
+</article>
+<nav class="side" aria-label="On this page">
+<strong>On this page</strong>
+<a href="#cost">What does reporting cost at 100 users?</a>
+<a href="#workflow">When Tempo is worth keeping</a>
+<a href="#egress">What to check for zero egress</a>
+<a href="#test">Test one closed billing period</a>
+<a href="#demo">Try Worklog Pivot</a>
+</nav>
+</div>
+<section class="bound strip" id="demo">
+<div><h2>Try Worklog Pivot</h2>
+<p>Explore fictional data without a Jira login. <a href="/worklog-pivot/">Read the app documentation</a>.</p></div>
+<div class="actions">
+<a class="btn primary" href="https://docs.ursacorp.org/worklog-pivot/demo/">Open Worklog Pivot demo →</a>
+<a class="btn" href="https://marketplace.atlassian.com/apps/4267615142/worklog-pivot">View on Marketplace ↗</a>
+</div>
+</section>
+</main>
+<footer class="bound site-foot">
+<nav aria-label="App guides"><a href="/worklog-pivot/">Worklog Pivot</a>
+<a href="/epic-lens/">Epic Lens</a>
+<a href="/sprint-countdown/">Sprint Countdown</a>
+<a href="/issue-aging-chart/">Issue Aging Chart</a></nav>
+<nav aria-label="Company"><span>URSACORP LLC · Yerevan, Armenia</span>
+<a href="/guides/">Guides</a><a href="/forge-migration/">Architecture</a><a href="/security/">Security</a>
+<a href="https://privacy.ursacorp.org/#atlassian">Privacy</a><a href="mailto:support@ursacorp.org">Support</a></nav>
+</footer>
+</body>
+</html>
