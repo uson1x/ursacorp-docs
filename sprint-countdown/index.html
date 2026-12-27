@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sprint Countdown — Documentation · URSACORP</title>
-<meta name="description" content="Track time left in a sprint or until a custom deadline. Account for weekends and holidays and see which issues are still open.">
+<meta name="description" content="Compare elapsed sprint time with completed issues, check unfinished work and copy a standup update. Count down to a sprint end or a custom deadline.">
 <link rel="canonical" href="https://docs.ursacorp.org/sprint-countdown/">
 <meta property="og:title" content="Sprint Countdown — Documentation · URSACORP">
-<meta property="og:description" content="Track time left in a sprint or until a custom deadline. Account for weekends and holidays and see which issues are still open.">
+<meta property="og:description" content="Compare elapsed sprint time with completed issues, check unfinished work and copy a standup update. Count down to a sprint end or a custom deadline.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.ursacorp.org/sprint-countdown/">
 <script type="application/ld+json">
@@ -16,7 +16,7 @@
   "@type": "SoftwareApplication",
   "name": "Sprint Countdown",
   "url": "https://docs.ursacorp.org/sprint-countdown/",
-  "description": "Track time left in a sprint or until a custom deadline. Account for weekends and holidays and see which issues are still open.",
+  "description": "Compare elapsed sprint time with completed issues, check unfinished work and copy a standup update. Count down to a sprint end or a custom deadline.",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "softwareRequirements": "Jira Cloud",
@@ -69,9 +69,9 @@
 </div></header>
 <main>
 <div class="intro"><div class="bound">
-<p class="eyebrow">Jira Cloud · Dashboard gadget · v3.1.0 guide</p>
+<p class="eyebrow">Jira Cloud · Dashboard gadget · v3.3.0 guide</p>
 <h1 class="actions"><svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#007f78"/><g transform="translate(4 4)" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 4V2m6 6 2-2m-8 4v4l3 2"/></g></svg>Sprint Countdown</h1>
-<p class="lede">Track time left in a sprint or until a custom deadline. Account for weekends and holidays and see which issues are still open.</p>
+<p class="lede">Compare elapsed sprint time with completed issues, check unfinished work and copy a standup update. Count down to a sprint end or a custom deadline.</p>
 <div class="actions">
 <a class="btn primary" href="/sprint-countdown/demo/">Try live interactive demo →</a>
 <a class="btn" href="https://marketplace.atlassian.com/apps/4016900918/sprint-countdown">Install on Marketplace ↗</a>
@@ -80,12 +80,18 @@
 </div></div>
 <div class="bound doc">
 <article class="copy">
-<h2 id="working-days-and-rovo-v3-1-0">Working days and Rovo · v3.1.0</h2>
+<h2 id="sprint-pace">Sprint pace and standup</h2>
+<p><strong>Sprint Pace</strong> compares the percentage of sprint time elapsed with a marker for the percentage
+of issues completed. For example, if 60% of the sprint has elapsed and 8 of 20 issues are done, the marker sits at 40%.</p>
+<p>Open <strong>Unfinished Issues</strong> to see how many issues remain in each status and how many are unassigned.
+Click <strong>Copy Standup Update</strong> once to copy the update to your clipboard, then paste it into team chat.</p>
+<p>For a shared screen, set the display density to <strong>Wallboard TV</strong> for a high-contrast view.</p>
+<h3>Working days and parallel sprints</h3>
 <p>Choose <strong>Calendar</strong> for elapsed wall-clock time or <strong>Working Days</strong> to exclude weekends and holidays. Enter each holiday as <code>YYYY-MM-DD</code>. A holiday that falls on a weekend counts only once.</p>
 <p>When sprints run in parallel, check the selected sprint name and switch to the one you want to review. Compare the unfinished issues with the time remaining. The freshness indicator shows when the sprint data was updated. The local clock keeps ticking between refreshes.</p>
 <h3>Read-only Rovo agent</h3>
 <p>With Rovo enabled, ask how much time remains in a named sprint or which issues are unfinished. The agent works within your Jira permissions and cannot move a deadline or close a sprint.</p>
-<p class="note">These controls and Rovo features are for v3.1.0. Check the version available for your site on the <a href="https://marketplace.atlassian.com/apps/4016900918/sprint-countdown">Marketplace listing</a>. The demo uses local sample answers.</p>
+<p class="note">Version 3.3.0 is rolling out. The demo uses local sample answers.</p>
 
 <h2 id="how-it-works">How it works</h2>
 <p>Add the gadget to any dashboard and point it at a Scrum board. It shows the sprint name, a
@@ -110,7 +116,7 @@ measure from.</p>
   <li>Follows whichever sprint is currently active on the chosen board, with no re-configuration
       between sprints.</li>
   <li>Lets you review parallel sprints on the same board.</li>
-  <li>Elapsed-time progress bar and a done-versus-total issue count for the sprint.</li>
+  <li>Sprint Pace marker, unfinished work by status and a one-click standup update.</li>
   <li>Custom date mode with an optional start date.</li>
   <li>Explicit overdue state rather than a frozen or negative clock.</li>
   <li>Ticks locally every second, re-reads Jira every 15 minutes.</li>
@@ -149,7 +155,7 @@ target date and time, optionally set a start date, give it a name, and save.</p>
       The days, hours and minutes shown should match the time remaining until that moment. Watch
       for a few seconds and confirm the clock is ticking.</li>
   <li><strong>Check the issue count.</strong> The done-versus-total figure should match the sprint
-      contents. Verify by counting on the board.</li>
+      contents. Divide done by total and compare that percentage with the Sprint Pace marker.</li>
   <li><strong>Check that it follows the sprint.</strong> Complete the sprint and start a new one
       on the same board, then refresh the gadget. It should pick up the new sprint on its own,
       with no reconfiguration.</li>
@@ -191,7 +197,7 @@ permit mixing classic and granular permissions in one app.</p>
 </article>
 <nav class="side" aria-label="On this page">
 <strong>On this page</strong>
-<a href="#working-days-and-rovo-v3-1-0">Working days and Rovo · v3.1.0</a>
+<a href="#sprint-pace">Sprint pace and standup</a>
 <a href="#how-it-works">How it works</a>
 <a href="#key-features">Key features</a>
 <a href="#setup">Setup</a>

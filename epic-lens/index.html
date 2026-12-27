@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Epic Lens — Documentation · URSACORP</title>
-<meta name="description" content="See which epics still have open work. Filter a sprint without losing sight of overall progress, then export the issues to CSV.">
+<meta name="description" content="Track epic progress on your Jira dashboard. On the project page, filter sprint issues and export matching rows to CSV.">
 <link rel="canonical" href="https://docs.ursacorp.org/epic-lens/">
 <meta property="og:title" content="Epic Lens — Documentation · URSACORP">
-<meta property="og:description" content="See which epics still have open work. Filter a sprint without losing sight of overall progress, then export the issues to CSV.">
+<meta property="og:description" content="Track epic progress on your Jira dashboard. On the project page, filter sprint issues and export matching rows to CSV.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.ursacorp.org/epic-lens/">
 <script type="application/ld+json">
@@ -16,7 +16,7 @@
   "@type": "SoftwareApplication",
   "name": "Epic Lens",
   "url": "https://docs.ursacorp.org/epic-lens/",
-  "description": "See which epics still have open work. Filter a sprint without losing sight of overall progress, then export the issues to CSV.",
+  "description": "Track epic progress on your Jira dashboard. On the project page, filter sprint issues and export matching rows to CSV.",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "softwareRequirements": "Jira Cloud",
@@ -69,9 +69,9 @@
 </div></header>
 <main>
 <div class="intro"><div class="bound">
-<p class="eyebrow">Jira Cloud · Project page · v3.1.0 guide</p>
+<p class="eyebrow">Jira Cloud · Project page · Dashboard gadget · v3.3.0 guide</p>
 <h1 class="actions"><svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#7243cd"/><g transform="translate(4 4)" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></g></svg>Epic Lens</h1>
-<p class="lede">See which epics still have open work. Filter a sprint without losing sight of overall progress, then export the issues to CSV.</p>
+<p class="lede">Track epic progress on your Jira dashboard. On the project page, filter sprint issues and export matching rows to CSV.</p>
 <div class="actions">
 <a class="btn primary" href="/epic-lens/demo/">Try live interactive demo →</a>
 <a class="btn" href="https://marketplace.atlassian.com/apps/708763349/epic-lens">Install on Marketplace ↗</a>
@@ -80,12 +80,20 @@
 </div></div>
 <div class="bound doc">
 <article class="copy">
-<h2 id="sprint-progress-and-rovo-v3-1-0">Sprint progress and Rovo · v3.1.0</h2>
+<h2 id="dashboard-gadget">Epic Lens Progress Jira Dashboard Gadget</h2>
+<p>On a Jira dashboard, choose <strong>Edit → Add gadget</strong> and search for <strong>Epic Lens Progress</strong>.
+Track a sprint or open work by epic. Choose <strong>Issues</strong> or <strong>Story Points</strong>
+and use Jira’s native dashboard refresh to update progress.</p>
+
+<h2 id="triage">Triage on the project page</h2>
+<p>Use the triage filter chips to narrow the table in one click. Choose <strong>Unassigned</strong>, <strong>No Epic</strong>,
+<strong>Unestimated</strong> or <strong>In Progress</strong>. The visible counter and CSV export follow the filter.
+The second counter keeps the full sprint total in view.</p>
 <p>Switch between <strong>Issues</strong> and <strong>Story Points</strong>. In either view, the numerator is completed work. For example, <strong>2/3 visible · 5/8 in sprint</strong> means two of three matches are done, compared with five of eight before filtering. Each group compares its matches with the whole group.</p>
-<p>Points count only estimates. The unestimated badge shows how many issues lack points. Switch back to issues to include them in progress. Regroup by epic, assignee or status, then download the issue rows as CSV.</p>
+<p>Points count only estimates. The unestimated badge shows how many issues lack points. Switch back to issues to include them in progress. Regroup the matches by epic, assignee or status.</p>
 <h3>Read-only Rovo agent</h3>
 <p>On a Rovo-enabled site, ask “Which epics have unfinished sprint work?” for an epic breakdown or “Audit sprint gaps” to check for missing parents, owners or estimates. The agent reads work you can see and cannot assign issues or change estimates.</p>
-<p class="note">These controls and Rovo features are for v3.1.0. Check the version available for your site on the <a href="https://marketplace.atlassian.com/apps/708763349/epic-lens">Marketplace listing</a>. The demo uses local sample answers.</p>
+<p class="note">Version 3.3.0 is live. The demo uses local sample answers.</p>
 
 <h2 id="how-it-works">How it works</h2>
 <p>Jira's board is a planning surface. Most of the time you do not want to plan, you want to
@@ -112,7 +120,7 @@ stores nothing except which groups you folded, which stays in your own browser.<
       combined, groups reflow to whatever matched, and each group shows progress for both the matches and the full group.</li>
   <li>Keyboard-first navigation.</li>
   <li>A stated fallback when there is no sprint, rather than a blank screen.</li>
-  <li>Read-only. No configuration, nothing to break.</li>
+  <li>Read-only. The project page needs no configuration.</li>
 </ul>
 
 <h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
@@ -133,8 +141,7 @@ stores nothing except which groups you folded, which stays in your own browser.<
   <li>Open any Jira project.</li>
   <li>In the project sidebar, choose <strong>Epic Lens</strong>.</li>
 </ol>
-<p>There is nothing to configure. The page reads the project you are in from the Jira page
-context.</p>
+<p>The project page uses the current Jira project. To track progress on a dashboard, add the <a href="#dashboard-gadget">Epic Lens Progress gadget</a>.</p>
 
 <h2 id="verifying-that-it-works">Verifying that it works</h2>
 
@@ -166,6 +173,7 @@ context.</p>
   <li><strong>Check the filter.</strong> Type part of an issue summary or an assignee name. Only
       matching rows should remain, empty groups should disappear, and the done/total counts
       should recount against what is left. Check that the in-sprint totals stay fixed. Switch to Story Points and compare the badge with the issues missing estimates.</li>
+  <li><strong>Check triage.</strong> Clear the search and select <strong>Unassigned</strong>. Compare the visible count and exported CSV rows with the sprint issues that have no assignee.</li>
   <li><strong>Check regrouping.</strong> Switch the grouping to assignee and then to status. The
       same rows should regroup. Under status grouping, the groups should be ordered by workflow
       position, not alphabetically.</li>
@@ -220,7 +228,8 @@ See the <a href="https://privacy.ursacorp.org/#atlassian">privacy policy</a>.</p
 </article>
 <nav class="side" aria-label="On this page">
 <strong>On this page</strong>
-<a href="#sprint-progress-and-rovo-v3-1-0">Sprint progress and Rovo · v3.1.0</a>
+<a href="#dashboard-gadget">Epic Lens Progress</a>
+<a href="#triage">Project page triage</a>
 <a href="#how-it-works">How it works</a>
 <a href="#key-features">Key features</a>
 <a href="#keyboard-shortcuts">Keyboard shortcuts</a>

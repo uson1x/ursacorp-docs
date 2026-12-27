@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Issue Aging Chart — Documentation · URSACORP</title>
-<meta name="description" content="See how long issues have been in progress and compare them with completed work of the same type. Inspect the transition behind each age.">
+<meta name="description" content="Compare work in progress with recent cycle times using the same JQL filter. Copy a standup summary or export issue ages to CSV.">
 <link rel="canonical" href="https://docs.ursacorp.org/issue-aging-chart/">
 <meta property="og:title" content="Issue Aging Chart — Documentation · URSACORP">
-<meta property="og:description" content="See how long issues have been in progress and compare them with completed work of the same type. Inspect the transition behind each age.">
+<meta property="og:description" content="Compare work in progress with recent cycle times using the same JQL filter. Copy a standup summary or export issue ages to CSV.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://docs.ursacorp.org/issue-aging-chart/">
 <script type="application/ld+json">
@@ -16,7 +16,7 @@
   "@type": "SoftwareApplication",
   "name": "Issue Aging Chart",
   "url": "https://docs.ursacorp.org/issue-aging-chart/",
-  "description": "See how long issues have been in progress and compare them with completed work of the same type. Inspect the transition behind each age.",
+  "description": "Compare work in progress with recent cycle times using the same JQL filter. Copy a standup summary or export issue ages to CSV.",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "softwareRequirements": "Jira Cloud",
@@ -45,9 +45,9 @@
 </div></header>
 <main>
 <div class="intro"><div class="bound">
-<p class="eyebrow">Jira Cloud · Dashboard gadget · v2.3.0 guide</p>
+<p class="eyebrow">Jira Cloud · Dashboard gadget · v2.5.0 guide</p>
 <h1 class="actions"><svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#d05a21"/><g transform="translate(4 4)" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 4v16h17"/><path d="M9 15h.01M11 9h.01M16 12h.01M19 5h.01" stroke-width="3.6"/></g></svg>Issue Aging Chart</h1>
-<p class="lede">See how long issues have been in progress and compare them with completed work of the same type. Inspect the transition behind each age.</p>
+<p class="lede">Compare work in progress with recent cycle times using the same JQL filter. Copy a standup summary or export issue ages to CSV.</p>
 <div class="actions">
 <a class="btn primary" href="/issue-aging-chart/demo/">Try live interactive demo →</a>
 <a class="btn" href="https://marketplace.atlassian.com/apps/2309205050/issue-aging-chart">Install on Marketplace ↗</a>
@@ -56,16 +56,24 @@
 </div></div>
 <div class="bound doc">
 <article class="copy">
-<h2 id="lookback-issue-types-and-rovo-v2-3-0">Lookback, issue types and Rovo · v2.3.0</h2>
+<h2 id="comparison">Choose the comparison set</h2>
 <p>Choose a <strong>30, 60 or 90-day lookback</strong> for completed work. Changing the lookback recomputes the guides without cutting older open issues out of the chart. Filtering by Story, Bug, Task or Sub-task narrows both the open work and its completed comparison set.</p>
+<p>Use the optional <strong>Custom JQL</strong> field to refine both work in progress (WIP) and the completed baseline
+with the same condition. For example, <code>labels = support</code> compares current support issues with completed
+support issues. Leave the field blank to keep the full selection.</p>
 <p>Use the age-ordered table and chart together. The <strong>Auditable Transition Inspector</strong> explains a flag using the first transition into the In Progress category, its UTC timestamp, elapsed days and the number of completed issues behind the guides. Elapsed time uses UTC instants, so a daylight-saving change does not add or remove a day.</p>
+<h3>Share the results</h3>
+<ul>
+  <li>Click <strong>Copy Standup Summary</strong> once to copy the summary to your clipboard for team chat.</li>
+  <li>Click <strong>Export CSV</strong> once to download 11 columns of issue data. Formula protection helps prevent spreadsheets from running cell text as a formula.</li>
+</ul>
 <h3>Read-only Rovo agent</h3>
 <p>With Rovo enabled, ask which issues are aging or why an issue was flagged. The agent can explain the comparison using work visible to you. It cannot change a status or transition an issue.</p>
-<p class="note">These controls and Rovo features are for v2.3.0. Check the version available for your site on the <a href="https://marketplace.atlassian.com/apps/2309205050/issue-aging-chart">Marketplace listing</a>. The demo uses local sample answers.</p>
+<p class="note">Version 2.5.0 is rolling out. The demo uses local sample answers.</p>
 
 <h2 id="how-it-works">How it works</h2>
 <p>Work in progress rarely announces that it is stuck. It just sits there while the board looks
-busy. This gadget puts every open in-progress issue on one plot.</p>
+busy. The chart shows one dot for each in-progress issue that matches your filters.</p>
 <ul>
   <li><strong>Horizontal position</strong> is the status the issue is currently sitting in.</li>
   <li><strong>Vertical position</strong> is how many days it has been in progress, computed from
@@ -94,7 +102,7 @@ correctly.</p>
   <li>Inspect a dot or table entry, then open the issue in Jira.</li>
   <li>Refreshes on the dashboard's own refresh control.</li>
   <li>States the absence of a baseline instead of inventing one.</li>
-  <li>Reads your data and stores nothing. No external services, no analytics.</li>
+  <li>The gadget does not store issue history or use external services or analytics.</li>
 </ul>
 
 <h2 id="setup">Setup</h2>
@@ -108,7 +116,7 @@ correctly.</p>
   <li>The gadget opens in its configuration view. Type part of a project name or key into the
       search box, pick the project from the results, and choose <strong>Save</strong>.</li>
 </ol>
-<p>Choose the lookback and issue type for the comparison. The gadget reads issue history from Jira each time it loads.</p>
+<p>Choose the lookback and issue type, then add a Custom JQL condition if needed. The gadget reads issue history from Jira each time it loads.</p>
 
 <h2 id="verifying-that-it-works">Verifying that it works</h2>
 
@@ -126,7 +134,7 @@ with:</p>
 <h3>Steps</h3>
 <ol>
   <li>Add the gadget to a dashboard and point it at that project, as described under Setup.</li>
-  <li><strong>Check the dots.</strong> Count the dots on the chart. There should be exactly one
+  <li><strong>Check the dots.</strong> Clear the issue type and Custom JQL filters, then count the dots. There should be exactly one
       per in-progress issue in the project. Compare against an issue search using
       <code>project = YOURKEY AND statusCategory = "In Progress"</code>.</li>
   <li><strong>Check a position.</strong> Pick one dot and note the number of days it shows. Open
@@ -135,6 +143,7 @@ with:</p>
   <li><strong>Check the guide lines.</strong> Four dashed lines should be drawn across the chart,
       labelled with the 50th, 70th, 85th and 95th percentiles.</li>
   <li><strong>Check the click-through.</strong> Compare an issue’s first transition in the inspector with its Jira history. Change issue type and check that the baseline count and visible issues both update.</li>
+  <li><strong>Check Custom JQL.</strong> Filter by a label used on both open and completed issues. Compare the dots and the completed baseline count with Jira searches using the same label and lookback for completed work.</li>
   <li><strong>Check the no-baseline path.</strong> Point the gadget at a project with fewer than
       five issues completed in the selected lookback, for example a brand new project. The gadget
       should state that there is not enough completed work to rank against, draw no guide lines,
@@ -160,7 +169,7 @@ issues they could already open in Jira themselves. The gadget writes nothing bac
 </article>
 <nav class="side" aria-label="On this page">
 <strong>On this page</strong>
-<a href="#lookback-issue-types-and-rovo-v2-3-0">Lookback, issue types and Rovo · v2.3.0</a>
+<a href="#comparison">Choose the comparison set</a>
 <a href="#how-it-works">How it works</a>
 <a href="#key-features">Key features</a>
 <a href="#setup">Setup</a>
