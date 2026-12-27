@@ -1,19 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Issue Aging Chart — Documentation</title>
-<meta name="description" content="How Issue Aging Chart works, how to set it up on a Jira dashboard, and how to verify it.">
+<title>Issue Aging Chart — Documentation · URSACORP</title>
+<meta name="description" content="See how long issues have been in progress and compare them with completed work of the same type. Inspect the transition behind each age.">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<p class="crumb"><a href="/">URSACORP Apps</a> / Issue Aging Chart</p>
-<h1>Issue Aging Chart</h1>
-<p class="lede">A Jira dashboard gadget that plots every in-progress issue by how long it has
-been in progress, against the cycle times your own project recorded over the last 90 days.</p>
+<header class="mast"><div class="bound">
+<a class="wordmark" href="/"><svg width="33" height="35" viewBox="0 0 32 34" aria-hidden="true"><path fill="#1662ef" d="M1 2l8 4v14l7 4 7-4V6l8-4v22l-15 9-15-9z"/><path fill="#65a5ff" d="M12 0l8 4v13l-4 2-4-2z"/></svg>URSACORP</a>
+<nav aria-label="Main"><a href="/#apps">Jira apps</a><a href="/forge-migration/">Forge migration</a><a href="/security/">Security</a><a class="contact" href="mailto:support@ursacorp.org">Contact us ↗</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="bound">
+<p class="eyebrow">Jira Cloud · Dashboard gadget · v2.3.0 guide</p>
+<h1 class="actions"><svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#d05a21"/><g transform="translate(4 4)" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 4v16h17"/><path d="M9 15h.01M11 9h.01M16 12h.01M19 5h.01" stroke-width="3.6"/></g></svg>Issue Aging Chart</h1>
+<p class="lede">See how long issues have been in progress and compare them with completed work of the same type. Inspect the transition behind each age.</p>
+<div class="actions">
+<a class="btn primary" href="/issue-aging-chart/demo/">Try live interactive demo →</a>
+<a class="btn" href="https://marketplace.atlassian.com/apps/2309205050/issue-aging-chart">Install on Marketplace ↗</a>
+</div>
+<div class="tags"><span>Free</span><span>Runs on Atlassian</span><span>Read-only Rovo agent</span></div>
+</div></div>
+<div class="bound doc">
+<article class="copy">
+<h2 id="lookback-issue-types-and-rovo-v2-3-0">Lookback, issue types and Rovo · v2.3.0</h2>
+<p>Choose a <strong>30, 60 or 90-day lookback</strong> for completed work. Changing the lookback recomputes the guides without cutting older open issues out of the chart. Filtering by Story, Bug, Task or Sub-task narrows both the open work and its completed comparison set.</p>
+<p>Use the age-ordered table and chart together. The <strong>Auditable Transition Inspector</strong> explains a flag using the first transition into the In Progress category, its UTC timestamp, elapsed days and the number of completed issues behind the guides. Elapsed time uses UTC instants, so a daylight-saving change does not add or remove a day.</p>
+<h3>Read-only Rovo agent</h3>
+<p>With Rovo enabled, ask which issues are aging or why an issue was flagged. The agent can explain the comparison using work visible to you. It cannot change a status or transition an issue.</p>
+<p class="note">These controls and Rovo features are for v2.3.0. Check the version available for your site on the <a href="https://marketplace.atlassian.com/apps/2309205050/issue-aging-chart">Marketplace listing</a>. The demo uses local sample answers.</p>
 
-<h2>How it works</h2>
+<h2 id="how-it-works">How it works</h2>
 <p>Work in progress rarely announces that it is stuck. It just sits there while the board looks
 busy. This gadget puts every open in-progress issue on one plot.</p>
 <ul>
@@ -21,33 +41,33 @@ busy. This gadget puts every open in-progress issue on one plot.</p>
   <li><strong>Vertical position</strong> is how many days it has been in progress, computed from
       the issue's own changelog rather than from its creation date.</li>
   <li><strong>Four dashed guide lines</strong> cross the chart at the 50th, 70th, 85th and 95th
-      percentiles of the cycle times your project actually recorded over the last 90 days.</li>
+      percentiles of the cycle times your project actually recorded over the selected lookback.</li>
 </ul>
 <p>That last part is what makes the chart worth reading. A dot above the 85th percentile line is
 not "old" by some vendor's definition. It is older than 85% of the work this team has actually
 finished recently.</p>
 <p>When the gadget loads it asks Jira for the in-progress issues in the chosen project, for the
-issues that project completed in the last 90 days, and for the status changelogs of both sets.
-It computes the percentiles in your browser. Nothing is stored and nothing is sent anywhere.</p>
+issues that project completed in the selected lookback, and for the status changelogs of both sets.
+It computes the percentiles in your browser. The gadget does not store the issue history.</p>
 
 <h3>An honest limit</h3>
-<p class="note">A project that has not finished at least five issues in the last 90 days has no
+<p class="note">A comparison set with fewer than five completed issues in the selected lookback has no
 baseline worth ranking against. In that case the gadget says so plainly and leaves every dot
 neutral, rather than colouring ordinary work red. If you see that message, it is working
 correctly.</p>
 
-<h2>Key features</h2>
+<h2 id="key-features">Key features</h2>
 <ul>
   <li>One dot per in-progress issue, positioned by status and by days in progress.</li>
   <li>Percentile guide lines computed from your project's own recent cycle times, not from a
       fixed threshold.</li>
-  <li>Click any dot to open that issue in Jira.</li>
+  <li>Inspect a dot or table entry, then open the issue in Jira.</li>
   <li>Refreshes on the dashboard's own refresh control.</li>
   <li>States the absence of a baseline instead of inventing one.</li>
   <li>Reads your data and stores nothing. No external services, no analytics.</li>
 </ul>
 
-<h2>Setup</h2>
+<h2 id="setup">Setup</h2>
 <ol>
   <li>Install the app from the Marketplace. This needs Jira administrator rights.</li>
   <li>In Jira go to <strong>Dashboards</strong> and open the dashboard you want, or create a new
@@ -58,10 +78,9 @@ correctly.</p>
   <li>The gadget opens in its configuration view. Type part of a project name or key into the
       search box, pick the project from the results, and choose <strong>Save</strong>.</li>
 </ol>
-<p>There is nothing else to configure. The gadget stores the project you picked and reads
-everything else from Jira each time it loads.</p>
+<p>Choose the lookback and issue type for the comparison. The gadget reads issue history from Jira each time it loads.</p>
 
-<h2>Verifying that it works</h2>
+<h2 id="verifying-that-it-works">Verifying that it works</h2>
 
 <h3>What you need on the site first</h3>
 <p>The chart needs real data to show anything meaningful. On a fresh site, prepare one project
@@ -69,7 +88,7 @@ with:</p>
 <ul>
   <li>At least a few issues currently in a status whose category is <strong>In Progress</strong>,
       moved there at different times so they differ in age.</li>
-  <li>At least five issues moved to a <strong>Done</strong> status within the last 90 days. This
+  <li>At least five issues moved to a <strong>Done</strong> status within the selected lookback. This
       is what the percentile lines are computed from. With fewer than five, the gadget will
       correctly report that there is no baseline.</li>
 </ul>
@@ -85,35 +104,50 @@ with:</p>
       days on the chart should match the elapsed time since then.</li>
   <li><strong>Check the guide lines.</strong> Four dashed lines should be drawn across the chart,
       labelled with the 50th, 70th, 85th and 95th percentiles.</li>
-  <li><strong>Check the click-through.</strong> Click any dot. Jira should navigate to that
-      issue.</li>
+  <li><strong>Check the click-through.</strong> Compare an issue’s first transition in the inspector with its Jira history. Change issue type and check that the baseline count and visible issues both update.</li>
   <li><strong>Check the no-baseline path.</strong> Point the gadget at a project with fewer than
-      five issues completed in the last 90 days, for example a brand new project. The gadget
+      five issues completed in the selected lookback, for example a brand new project. The gadget
       should state that there is not enough completed work to rank against, draw no guide lines,
       and leave the dots neutral. This is the intended behaviour.</li>
   <li><strong>Check the refresh.</strong> Move an issue into or out of an in-progress status, then
       refresh the gadget. The chart should follow.</li>
 </ol>
 
-<h2>Permissions</h2>
+<h2 id="permissions">Permissions</h2>
 <p>The app requests a single read-only permission, <code>read:jira-work</code>, and no write
 permission of any kind. It is used to read the issues that are currently in progress, their
 changelogs, the project the gadget is pointed at, and status metadata so that statuses can be
 mapped to their categories.</p>
-<p>Every request goes through the Forge bridge as the signed-in viewer, so a user only ever sees
+<p>Each dashboard request goes through the Forge bridge as the signed-in viewer, so a user only ever sees
 issues they could already open in Jira themselves. The gadget writes nothing back to Jira.</p>
 
-<h2>Data handling</h2>
-<p>No data leaves your Atlassian site. The manifest declares no external permissions, and the
-source contains no outbound network call, so the app is eligible for Atlassian's
-<a href="https://go.atlassian.com/runs-on-atlassian">Runs on Atlassian</a> programme. The app
-stores nothing beyond the gadget's own configuration, which is the project you selected. Full
-detail is in the <a href="https://privacy.ursacorp.org/#atlassian">privacy policy</a>.</p>
+<h2 id="data-handling">Data handling</h2>
+<p>Jira saves gadget settings in the dashboard configuration. The gadget reads Jira through the Forge bridge. The optional Rovo actions run in Forge as the viewer using the same read-only permissions. The app has no vendor backend, external egress or analytics. See the <a href="https://privacy.ursacorp.org/#atlassian">privacy policy</a>.</p>
 
-<h2>Support</h2>
+<h2 id="support">Support</h2>
 <p><a href="mailto:support@ursacorp.org">support@ursacorp.org</a></p>
-
-<footer>URSACORP LLC &middot; Yerevan, Armenia &middot;
-<a href="https://privacy.ursacorp.org/#atlassian">Privacy policy</a></footer>
+</article>
+<nav class="side" aria-label="On this page">
+<strong>On this page</strong>
+<a href="#lookback-issue-types-and-rovo-v2-3-0">Lookback, issue types and Rovo · v2.3.0</a>
+<a href="#how-it-works">How it works</a>
+<a href="#key-features">Key features</a>
+<a href="#setup">Setup</a>
+<a href="#verifying-that-it-works">Verifying that it works</a>
+<a href="#permissions">Permissions</a>
+<a href="#data-handling">Data handling</a>
+<a href="#support">Support</a>
+</nav>
+</div>
+</main>
+<footer class="bound site-foot">
+<nav aria-label="App guides"><a href="/worklog-pivot/">Worklog Pivot</a>
+<a href="/epic-lens/">Epic Lens</a>
+<a href="/sprint-countdown/">Sprint Countdown</a>
+<a href="/issue-aging-chart/">Issue Aging Chart</a></nav>
+<nav aria-label="Company"><span>URSACORP LLC · Yerevan, Armenia</span>
+<a href="/forge-migration/">Forge migration</a><a href="/security/">Security</a>
+<a href="https://privacy.ursacorp.org/#atlassian">Privacy</a><a href="mailto:support@ursacorp.org">Support</a></nav>
+</footer>
 </body>
 </html>

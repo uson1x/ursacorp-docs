@@ -1,4 +1,5 @@
 // Run with Node 22.17+ and local Chromium. No npm packages or network services.
+// Use --browser-only in this repository without the production source checkout.
 // Optional overrides: PIVOT_LIB (the Forge src/lib directory), CHROMIUM_PATH,
 // PLAYGROUND_QA (destination PNG). Browser and download scratch files stay here.
 import assert from 'node:assert/strict';
@@ -16,9 +17,10 @@ import demo from '../worklog-pivot/demo/playground.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const lib = process.env.PIVOT_LIB ||
   resolve(root, '../iOS/research/products/forge/worklog-pivot/static/pivot/src/lib');
-const output = process.env.PLAYGROUND_QA ||
-  join(homedir(), '.gemini/antigravity/brain/e7fc16d9-1bb3-4eb6-920f-d0004ce64e57/w2_worklog_playground_qa.png');
-const [billing, csv, productionPivot] = await Promise.all(
+const browserOnly = process.argv.includes('--browser-only');
+const output = process.env.PLAYGROUND_QA || (browserOnly ? null :
+  join(homedir(), '.gemini/antigravity/brain/e7fc16d9-1bb3-4eb6-920f-d0004ce64e57/w2_worklog_playground_qa.png'));
+const [billing, csv, productionPivot] = browserOnly ? [] : await Promise.all(
   ['billing.js', 'csv.js', 'pivot.js'].map(file => import(pathToFileURL(join(lib, file))))
 );
 
@@ -35,6 +37,17 @@ let cases = 0;
 // Compare the full objects (including per-entry resolution, all raw cents,
 // coverage, shadowed rules and excluded rows) and every byte of all exports.
 function compare(card, entries = demo.entries, sent = demo.invoiceCsv) {
+  if (browserOnly) {
+    // Exercise actual downloads against the sample engine, without claiming production parity.
+    const rules = card.map(demo.rateRule);
+    const report = demo.priceWorklogs(entries, { currency: 'USD', rules });
+    return {
+      rates: demo.formatRateCardCsv(rules),
+      adjustment: demo.adjustmentToCsv(demo.reconcileInvoiceCsv(sent, report)),
+      project: demo.pivotToCsv(demo.buildPivot(report, 'project')),
+      epic: demo.pivotToCsv(demo.buildPivot(report, 'epic'))
+    };
+  }
   const rules = card.map(billing.rateRule);
   const ours = card.map(demo.rateRule);
   assert.deepEqual(ours, rules);
@@ -157,7 +170,8 @@ function parity() {
   console.log('PASS · ' + cases + ' production comparisons, including all three CSV formats');
 }
 
-parity();
+if (browserOnly) console.log('SKIP · production library comparisons (--browser-only)');
+else parity();
 
 // Serve only public demo assets, on an ephemeral loopback port.
 const pagePath = '/worklog-pivot/demo/';
@@ -498,8 +512,10 @@ try {
   assert.deepEqual(browser.errors, []);
   assert.equal(png.readUInt32BE(16), 3804);
   assert.equal(png.readUInt32BE(20), 1960);
-  await writeFile(output, png);
-  console.log('PASS · QA artifact ' + output);
+  if (output) {
+    await writeFile(output, png);
+    console.log('PASS · QA artifact ' + output);
+  }
 } finally {
   server.close();
   server.closeAllConnections();

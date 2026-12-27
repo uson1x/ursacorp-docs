@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint Countdown playground · URSACORP</title>
+<meta name="description" content="Atlas board · Switch between two parallel sprints and try a holiday inside the countdown.">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  --ink:#152b4b; --muted:#536582; --blue:#1057ca; --line:#dbe3ef; --border:#bccbdf;
+  --card:#fff; --page:#f5f8fc; --tint:#e9f2ff; --green:#057453; --amber:#955409; --red:#b33824;
+}
+@media(prefers-color-scheme:dark) {
+  :root {
+    --ink:#ebf2ff; --muted:#b1c2de; --blue:#8cbcff; --line:#33435e; --border:#495e7c;
+    --card:#19243a; --page:#101929; --tint:#223e62; --green:#64dfba; --amber:#ffc774; --red:#ff9d87;
+  }
+}
+* { box-sizing:border-box }
+body { background:var(--page); color:var(--ink); margin:0; font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-variant-numeric:tabular-nums }
+a { color:var(--blue); text-decoration:none; font-weight:600 }
+a:hover { text-decoration:underline }
+header { background:var(--card); border-bottom:1px solid var(--line) }
+.bound { width:min(1160px,94%); margin:auto }
+.row,nav,.brand,.prompts { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+.row { justify-content:space-between }
+header .row { padding:14px 0 }
+nav { gap:20px }
+.brand { font-size:19px; letter-spacing:-.03em; color:var(--ink) }
+.app-icon { width:34px }
+h1,h2,h3,p,dl,dd { margin:0 }
+h1,h2,h3 { letter-spacing:-.03em; line-height:1.25 }
+h1 { font-size:clamp(26px,3vw,34px) }
+h2 { font-size:18px }
+h3 { font-size:16px }
+.title { margin:26px 0 6px }
+.muted,small,.sample,footer { color:var(--muted) }
+.sample,small { font-size:13px }
+.sample::before { content:""; display:inline-block; width:7px; height:7px; margin:0 7px 1px 0; border-radius:50%; background:#0a9978 }
+button,select,input,.cta { font:inherit; padding:8px 12px; border:1px solid var(--border); border-radius:7px; color:inherit; background:var(--card); min-width:0; max-width:100% }
+button,select,.cta { cursor:pointer; font-weight:600 }
+.cta { background:#135cda; color:white; border-color:#135cda }
+.cta:hover { background:#084ab8; text-decoration:none }
+button:enabled:hover,select:hover,tbody tr:hover { background:var(--page) }
+button:disabled { opacity:.5; cursor:default }
+:focus-visible { outline:2px solid var(--blue); outline-offset:2px }
+button[aria-pressed=true],button[aria-pressed=true]:hover { background:var(--tint); color:var(--blue); border-color:var(--blue) }
+.segment { display:inline-flex; flex-wrap:wrap; gap:4px }
+label,.control { display:grid; gap:5px; font-weight:600; font-size:13px }
+input { font-weight:400 }
+.tools { margin:18px 0; align-items:end; justify-content:start; gap:12px 22px }
+.panel { padding:20px; background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:0 1px 3px #0b21460a; min-width:0 }
+.panel+.panel,.layout+.panel { margin-top:16px }
+.layout { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(315px,1fr); gap:16px }
+.layout>.panel { margin:0 }
+.scroll { overflow:auto; margin-top:14px }
+table { border-collapse:collapse; width:100%; text-align:left; white-space:nowrap; font-size:13px }
+th,td { padding:7px 10px; border-bottom:1px solid var(--line) }
+th { font-weight:600; color:var(--muted); background:var(--page) }
+tbody tr { cursor:pointer }
+tbody tr.selected { background:var(--tint); box-shadow:inset 3px 0 var(--blue) }
+.key { color:var(--blue); font-weight:600 }
+.tag { font-size:12px; font-weight:600; background:var(--page); border-radius:6px; padding:4px 8px; display:inline-block }
+.good { color:var(--green) }
+.warn { color:var(--amber) }
+.bad { color:var(--red) }
+progress { accent-color:var(--blue); height:12px; vertical-align:middle }
+.rovo { margin:16px 0 }
+.rovo h2::before { content:"✦"; color:#9863ea; margin-right:8px }
+.prompts { margin:14px 0 10px; gap:8px }
+.prompts button { text-align:left; font-size:13px }
+#answer { background:var(--page); border-radius:8px; padding:12px 14px }
+footer.row { padding:10px 0 30px; font-size:13px }
+@media(max-width:810px) {
+  .layout { grid-template-columns:1fr }
+  .bound { width:92% }
+  .panel { padding:14px }
+  .row { gap:8px }
+  nav { gap:12px; font-size:13px }
+  .tools { gap:10px 14px }
+  button,select,input,.cta { padding:8px 10px }
+  .title { margin-top:20px }
+}
+#clock { font-size:clamp(32px,5.4vw,66px); font-weight:700; letter-spacing:-.045em; line-height:1.25; margin:8px 0 }
+#clock span { font-size:.5em; margin-right:2%; font-weight:500 }
+#timing { padding:22px 0; border-block:1px solid var(--line); margin:18px 0 }
+#elapsed { width:100%; height:16px }
+#remaining { font-weight:600 }
+#open { padding:0; margin:10px 0 0; list-style:none }
+#open li { padding:12px 0; border-bottom:1px solid var(--line) }
+#open li:last-child { border:0 }
+#open .tag { margin-top:6px }
+form,#dates { display:flex; align-items:end; flex-wrap:wrap; gap:8px }
+form { margin:14px 0 8px }
+form label { flex:1 1 130px }
+#dates button { font-size:13px; padding:5px 9px }
+#dates { margin:12px 0 }
+#range { font-size:13px }
+#excluded { margin:16px 0 0; border-top:1px solid var(--line); padding-top:14px }
+#excluded li { display:flex; justify-content:space-between; gap:6px; padding:5px 0 }
+#excluded ul { padding:0; margin:8px 0 0 }
+#fresh { color:var(--green) }
+#issues { margin-top:18px }
+#issues .tag { margin-left:6px }
+</style>
+</head>
+<body>
+<header><div class="bound row">
+  <a class="brand" href="../"><svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#007f78"/><g transform="translate(4 4)" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 4V2m6 6 2-2m-8 4v4l3 2"/></g></svg>Sprint Countdown</a>
+  <nav aria-label="App"><a href="../../">All apps</a><a href="../">Docs</a><a class="cta" href="https://marketplace.atlassian.com/apps/4016900918/sprint-countdown">Install on Marketplace ↗</a></nav>
+</div></header>
+<main class="bound">
+<div class="title row"><h1>Sprint countdown</h1><span class="sample">Interactive sample data — runs 100% in your browser</span></div>
+<p class="muted">Atlas board · Switch between two parallel sprints and try a holiday inside the countdown.</p>
+<noscript>Enable JavaScript to use this demo.</noscript>
+
+<div class="row tools">
+  <label>Parallel sprint<select id="sprint"><option>Checkout · Sprint 24</option><option>Search · Sprint 18</option></select></label>
+  <div class="control">Scenario<div class="segment" id="scenario"><button aria-pressed="true">Active</button><button aria-pressed="false">Overdue</button></div></div>
+  <div class="control">Count in<div class="segment" id="basis"><button aria-pressed="true">Calendar</button><button aria-pressed="false">Working Days</button></div></div>
+</div>
+<div class="layout">
+  <section class="panel">
+    <div class="row"><h2 id="name">Selected sprint</h2><span class="tag" id="fresh">Updated just now</span></div>
+    <div id="timing">
+      <p id="remaining"></p>
+      <div id="clock" role="timer"></div>
+      <p id="end"></p>
+      <small id="explain"></small>
+    </div>
+    <div class="row"><strong id="percent"></strong><span id="count"></span></div>
+    <progress id="elapsed" max="100" aria-label="Sprint time elapsed"></progress>
+    <div id="issues">
+      <h3>Unfinished issues<span id="pending" class="tag"></span></h3>
+      <ul id="open"></ul>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Holidays</h2>
+    <p class="muted">Working days exclude Saturdays, Sundays and these dates. Days run from midnight to midnight UTC.</p>
+    <form id="editor" novalidate>
+      <label>Holiday (YYYY-MM-DD)<input id="holiday" placeholder="YYYY-MM-DD" autocomplete="off" maxlength="10"></label>
+      <button class="cta">Add date</button>
+    </form>
+    <p class="warn" id="notice" role="status"></p>
+    <div id="dates"></div>
+    <p id="range" class="muted"></p>
+    <div id="excluded"><h3>Dates skipped in working time</h3><ul id="skipped"></ul></div>
+  </section>
+</div>
+
+<section class="panel rovo">
+<div class="row"><h2>Rovo prompt preview</h2><small>Read-only sample answers · No Jira or Rovo connection</small></div>
+<div class="prompts"><button aria-pressed="true">How much time is left?</button>
+<button aria-pressed="false">Which issues are unfinished?</button></div>
+<p id="answer"></p>
+</section>
+</main>
+<footer class="row bound"><span>Sprint Countdown · Free up to 10 users · Runs on Atlassian</span><a href="../../forge-migration/">Connect → Forge migration</a></footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let promptIndex = 0;
+function choose(button) {
+  for (const option of button.parentElement.children) {
+    option.setAttribute("aria-pressed", String(option === button));
+  }
+}
+document.querySelectorAll(".prompts button").forEach((button, index) => {
+  button.onclick = () => {
+    choose(button);
+    promptIndex = index;
+    preview();
+  };
+});
+
+const day = 86400000;
+const start = Date.now();
+const today = start - start % day;
+const iso = time => new Date(time).toISOString().slice(0, 10);
+const weekday = time => ![0, 6].includes(new Date(time).getUTCDay());
+const sprints = [
+  { days:8, late:4, done:7, open:[
+    ["ATL-103","Handle expired cards","In progress"],
+    ["ATL-104","Test payment retries","To do"],
+    ["ATL-112","Check receipts on mobile","In review"]
+  ]},
+  { days:12, late:7, done:12, open:[
+    ["ATL-106","Add price filter","In review"],
+    ["ATL-107","Track empty queries","In progress"]
+  ]}
+];
+let sample = today + 2 * day;
+while (!weekday(sample)) sample += day;
+const holidays = new Set([iso(sample)]);
+let active, target, refreshed, working = false, overdue = false;
+
+function workingTime(from, to) {
+  let total = 0;
+  for (let t = from - from % day; t < to; t += day) {
+    if (weekday(t) && !holidays.has(iso(t))) {
+      total += Math.min(to, t + day) - Math.max(from, t);
+    }
+  }
+  return total;
+}
+function duration(ms, markup = false) {
+  const seconds = Math.floor(ms / 1000);
+  const units = ["d","h","m","s"];
+  return [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+    Math.floor(seconds / 60) % 60, seconds % 60].map((n,i) =>
+    String(n).padStart(2,"0") + (markup ? `<span>${units[i]}</span>` : units[i])).join(" ");
+}
+function preview(now = Date.now()) {
+  const a = Math.min(now,target), b = Math.max(now,target);
+  $("answer").textContent = $("name").textContent + " · " + (promptIndex
+    ? active.open.map(([key,title,status]) => `${key} — ${title} (${status})`).join(" · ")
+    : `${duration(working ? workingTime(a,b) : b-a)} ${now < target ? "remaining" : "overdue"} in ${working ? "working" : "calendar"} time. ${active.open.length} unfinished issues.`);
+}
+function tick() {
+  const now = Date.now();
+  const late = now >= target;
+  const calendar = Math.abs(target - now);
+  const a = Math.min(now,target), b = Math.max(now,target);
+  const shown = working ? workingTime(a,b) : calendar;
+  $("timing").classList.toggle("bad", late);
+  $("remaining").textContent = (late ? "⚑ Overdue by" : "Time remaining") + (working ? " · Working days" : " · Calendar");
+  $("clock").innerHTML = duration(shown,true);
+  $("explain").textContent = working
+    ? `Calendar clock · ${duration(calendar)}. Working time pauses on excluded dates.`
+    : "Calendar time includes weekends and holidays.";
+  const elapsed = Math.min(100, Math.max(0, 100 * (1 - (target-now)/(14*day))));
+  $("elapsed").value = elapsed;
+  $("percent").textContent = Math.floor(elapsed) + "% of sprint time elapsed";
+  const minutes = Math.floor((now-refreshed)/60000);
+  $("fresh").textContent = minutes ? `Updated ${minutes} min ago` : "Updated just now";
+  if (!promptIndex) preview(now);
+}
+function update() {
+  active = sprints[$("sprint").selectedIndex];
+  refreshed = Date.now();
+  target = today + day * (overdue ? -active.late : active.days) + 17 * 3600000;
+  $("end").textContent = `Sprint end · ${iso(target)} at 17:00 UTC`;
+  $("name").textContent = $("sprint").value;
+  $("count").textContent = `${active.done}/${active.done + active.open.length} issues done`;
+  $("pending").textContent = active.open.length;
+  $("open").innerHTML = active.open.map(([key,title,status]) =>
+    `<li><strong class="key">${key}</strong> · ${title}<br><span class="tag">${status}</span></li>`).join("");
+  $("dates").replaceChildren();
+  for (const date of [...holidays].sort()) {
+    const button = document.createElement("button");
+    button.textContent = date + " ×";
+    button.setAttribute("aria-label","Remove " + date);
+    button.onclick = () => { holidays.delete(date); $("notice").textContent = ""; update(); };
+    $("dates").append(button);
+  }
+  $("range").textContent = `${working ? "Counting" : "Switch to Working Days to count"} between ${iso(Math.min(refreshed,target))} and ${iso(Math.max(refreshed,target))}. Only weekdays in that interval affect the clock.`;
+  const skipped = [];
+  const first = Math.min(refreshed,target);
+  for (let t = first - first % day; t < Math.max(refreshed,target); t += day) {
+    const date = iso(t);
+    if (weekday(t) && !holidays.has(date)) continue;
+    const reason = weekday(t) ? "Holiday" : new Date(t).getUTCDay() ? "Saturday" : "Sunday";
+    skipped.push(`<li><span>${date}</span><span class="muted">${reason}</span></li>`);
+  }
+  $("skipped").innerHTML = skipped.join("");
+  tick();
+  preview();
+}
+$("editor").onsubmit = event => {
+  event.preventDefault();
+  const value = $("holiday").value.trim();
+  const time = Date.parse(value + "T00:00:00Z");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(time) || iso(time) !== value) {
+    $("notice").textContent = "Enter a valid date in YYYY-MM-DD format.";
+  } else if (holidays.has(value)) {
+    $("notice").textContent = "That date is already listed.";
+  } else {
+    holidays.add(value);
+    $("holiday").value = "";
+    $("notice").textContent = weekday(time) ? "" : "Weekend already excluded.";
+    update();
+  }
+};
+$("sprint").onchange = update;
+for (const id of ["basis","scenario"]) {
+  $(id).onclick = event => {
+    if (event.target.tagName !== "BUTTON") return;
+    choose(event.target);
+    const second = event.target === $(id).lastElementChild;
+    if (id === "basis") working = second;
+    else overdue = second;
+    update();
+  };
+}
+update();
+setInterval(tick, 1000);
+
+</script>
+</body>
+</html>

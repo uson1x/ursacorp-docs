@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epic Lens playground · URSACORP</title>
+<meta name="description" content="Atlas · Sprint 24 — Filter the table to compare a slice of work with the whole sprint.">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  --ink:#152b4b; --muted:#536582; --blue:#1057ca; --line:#dbe3ef; --border:#bccbdf;
+  --card:#fff; --page:#f5f8fc; --tint:#e9f2ff; --green:#057453; --amber:#955409; --red:#b33824;
+}
+@media(prefers-color-scheme:dark) {
+  :root {
+    --ink:#ebf2ff; --muted:#b1c2de; --blue:#8cbcff; --line:#33435e; --border:#495e7c;
+    --card:#19243a; --page:#101929; --tint:#223e62; --green:#64dfba; --amber:#ffc774; --red:#ff9d87;
+  }
+}
+* { box-sizing:border-box }
+body { background:var(--page); color:var(--ink); margin:0; font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-variant-numeric:tabular-nums }
+a { color:var(--blue); text-decoration:none; font-weight:600 }
+a:hover { text-decoration:underline }
+header { background:var(--card); border-bottom:1px solid var(--line) }
+.bound { width:min(1160px,94%); margin:auto }
+.row,nav,.brand,.prompts { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+.row { justify-content:space-between }
+header .row { padding:14px 0 }
+nav { gap:20px }
+.brand { font-size:19px; letter-spacing:-.03em; color:var(--ink) }
+.app-icon { width:34px }
+h1,h2,h3,p,dl,dd { margin:0 }
+h1,h2,h3 { letter-spacing:-.03em; line-height:1.25 }
+h1 { font-size:clamp(26px,3vw,34px) }
+h2 { font-size:18px }
+h3 { font-size:16px }
+.title { margin:26px 0 6px }
+.muted,small,.sample,footer { color:var(--muted) }
+.sample,small { font-size:13px }
+.sample::before { content:""; display:inline-block; width:7px; height:7px; margin:0 7px 1px 0; border-radius:50%; background:#0a9978 }
+button,select,input,.cta { font:inherit; padding:8px 12px; border:1px solid var(--border); border-radius:7px; color:inherit; background:var(--card); min-width:0; max-width:100% }
+button,select,.cta { cursor:pointer; font-weight:600 }
+.cta { background:#135cda; color:white; border-color:#135cda }
+.cta:hover { background:#084ab8; text-decoration:none }
+button:enabled:hover,select:hover,tbody tr:hover { background:var(--page) }
+button:disabled { opacity:.5; cursor:default }
+:focus-visible { outline:2px solid var(--blue); outline-offset:2px }
+button[aria-pressed=true],button[aria-pressed=true]:hover { background:var(--tint); color:var(--blue); border-color:var(--blue) }
+.segment { display:inline-flex; flex-wrap:wrap; gap:4px }
+label,.control { display:grid; gap:5px; font-weight:600; font-size:13px }
+input { font-weight:400 }
+.tools { margin:18px 0; align-items:end; justify-content:start; gap:12px 22px }
+.panel { padding:20px; background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:0 1px 3px #0b21460a; min-width:0 }
+.panel+.panel,.layout+.panel { margin-top:16px }
+.layout { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(315px,1fr); gap:16px }
+.layout>.panel { margin:0 }
+.scroll { overflow:auto; margin-top:14px }
+table { border-collapse:collapse; width:100%; text-align:left; white-space:nowrap; font-size:13px }
+th,td { padding:7px 10px; border-bottom:1px solid var(--line) }
+th { font-weight:600; color:var(--muted); background:var(--page) }
+tbody tr { cursor:pointer }
+tbody tr.selected { background:var(--tint); box-shadow:inset 3px 0 var(--blue) }
+.key { color:var(--blue); font-weight:600 }
+.tag { font-size:12px; font-weight:600; background:var(--page); border-radius:6px; padding:4px 8px; display:inline-block }
+.good { color:var(--green) }
+.warn { color:var(--amber) }
+.bad { color:var(--red) }
+progress { accent-color:var(--blue); height:12px; vertical-align:middle }
+.rovo { margin:16px 0 }
+.rovo h2::before { content:"✦"; color:#9863ea; margin-right:8px }
+.prompts { margin:14px 0 10px; gap:8px }
+.prompts button { text-align:left; font-size:13px }
+#answer { background:var(--page); border-radius:8px; padding:12px 14px }
+footer.row { padding:10px 0 30px; font-size:13px }
+@media(max-width:810px) {
+  .layout { grid-template-columns:1fr }
+  .bound { width:92% }
+  .panel { padding:14px }
+  .row { gap:8px }
+  nav { gap:12px; font-size:13px }
+  .tools { gap:10px 14px }
+  button,select,input,.cta { padding:8px 10px }
+  .title { margin-top:20px }
+}
+.tools label:first-child { flex:1 1 205px }
+kbd { background:var(--card); border:1px solid var(--border); border-radius:4px; padding:1px 5px }
+.group td { padding:0 }
+.fold { display:flex; align-items:center; width:100%; border:0; border-radius:0; padding:8px 10px; gap:10px; background:var(--page); text-align:left }
+.selected .fold,.selected .fold:hover { background:transparent }
+.fold small { margin-left:auto; font-weight:500 }
+.fold progress { width:90px }
+#summary { font-size:16px }
+#keyboard { margin-top:12px; line-height:2 }
+@media(max-width:640px) {
+  .scroll { overflow:visible }
+  table,tbody,.group,.group td { display:block }
+  thead { display:none }
+  tr:not(.group) { display:grid; grid-template-columns:auto 1fr auto; padding:6px; border-bottom:1px solid var(--line) }
+  tr:not(.group) td { padding:3px 4px; border:0; white-space:normal }
+  td:nth-child(2) { grid-column:2/4 }
+  td:last-child::after { content:" pts" }
+  .fold { flex-wrap:wrap; gap:2px 8px; white-space:normal }
+  .fold small { flex-basis:100% }
+  .fold progress { margin-left:auto; width:65px }
+}
+</style>
+</head>
+<body>
+<header><div class="bound row">
+  <a class="brand" href="../"><svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#7243cd"/><g transform="translate(4 4)" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></g></svg>Epic Lens</a>
+  <nav aria-label="App"><a href="../../">All apps</a><a href="../">Docs</a><a class="cta" href="https://marketplace.atlassian.com/apps/708763349/epic-lens">Install on Marketplace ↗</a></nav>
+</div></header>
+<main class="bound">
+<div class="title row"><h1>Sprint by epic</h1><span class="sample">Interactive sample data — runs 100% in your browser</span></div>
+<p class="muted">Atlas · Sprint 24 — Filter the table to compare a slice of work with the whole sprint.</p>
+<noscript>Enable JavaScript to use this demo.</noscript>
+
+<div class="row tools">
+  <label>Filter issues <input type="search" id="filter" placeholder="Key, summary or assignee  /" autocomplete="off"></label>
+  <label>Group by <select id="group"><option value="epic">Epic</option><option value="owner">Assignee</option><option value="status">Status</option></select></label>
+  <div class="control">Progress<div class="segment" id="units"><button aria-pressed="true">Issues</button><button aria-pressed="false">Story Points</button></div></div>
+  <button id="csv" class="cta">Download CSV ↓</button>
+</div>
+<section class="panel">
+  <div class="row"><h2 id="summary" aria-live="polite">Sprint progress</h2><span class="tag warn" id="missing"></span></div>
+  <small>Done / total · Folding only hides rows. CSV includes all matches.</small>
+  <p class="muted" id="keyboard"><kbd>j</kbd> / <kbd>k</kbd> move &nbsp; <kbd>e</kbd> fold or unfold &nbsp; <kbd>/</kbd> filter &nbsp; <kbd>Esc</kbd> return to table</p>
+  <div class="scroll">
+    <table aria-label="Sprint issues" aria-describedby="keyboard">
+      <thead><tr><th>Key</th><th>Summary</th><th>Assignee</th><th>Status</th><th>Points</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" hidden>No matches. Clear the filter to see the sprint.</p>
+  </div>
+</section>
+
+<section class="panel rovo">
+<div class="row"><h2>Rovo prompt preview</h2><small>Read-only sample answers · No Jira or Rovo connection</small></div>
+<div class="prompts"><button aria-pressed="true">Which epics have unfinished sprint work?</button>
+<button aria-pressed="false">Audit sprint gaps</button></div>
+<p id="answer" role="status"></p>
+</section>
+</main>
+<footer class="row bound"><span>Epic Lens · Free up to 10 users · Runs on Atlassian</span><a href="../../forge-migration/">Connect → Forge migration</a></footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let promptIndex = 0;
+function choose(button) {
+  for (const option of button.parentElement.children) {
+    option.setAttribute("aria-pressed", String(option === button));
+  }
+}
+document.querySelectorAll(".prompts button").forEach((button, index) => {
+  button.onclick = () => {
+    choose(button);
+    promptIndex = index;
+    preview();
+  };
+});
+
+const workflow = ["To do", "In progress", "In review", "Done"];
+const sprint = [
+  [101, "Checkout", "Add express checkout", "Maya", 3, 5],
+  [102, "Checkout", "Show cart totals", "Alex", 3, 2],
+  [103, "Checkout", "Handle expired cards", "Maya", 1, 3],
+  [104, "Checkout", "Test payment retries", "Unassigned", 0, null],
+  [105, "Search", "Index product tags", "Leo", 3, 8],
+  [106, "Search", "Add price filter", "Alex", 2, 3],
+  [107, "Search", "Track empty queries", "Maya", 1, null],
+  [108, "Onboarding", "Welcome new users", "Leo", 3, 2],
+  [109, "Onboarding", "Translate welcome email", "Alex", 3, 1],
+  [110, "No epic", "Update help links", "Unassigned", 0, 1]
+].map(([id, epic, summary, owner, step, points]) =>
+  ({ key: "ATL-" + id, epic, summary, owner, status: workflow[step], points }));
+const done = issue => issue.status === "Done";
+const folded = new Set();
+let cursor = 0, pointsMode = false, matches = [];
+
+function total(list) {
+  return pointsMode ? list.reduce((sum, issue) => sum + (issue.points ?? 0), 0) : list.length;
+}
+function progressText(visible, all) {
+  return `${total(visible.filter(done))}/${total(visible)} visible · ${total(all.filter(done))}/${total(all)} in sprint`;
+}
+function preview() {
+  const open = matches.filter(issue => !done(issue));
+  const keys = list => list.map(issue => issue.key).join(", ") || "none";
+  const groups = [...new Set(open.map(issue => issue.epic))];
+  const report = groups.map(name => `${name} (${keys(open.filter(i => i.epic === name))})`);
+  $("answer").textContent = "Matching issues · " + (promptIndex
+    ? `No epic — ${keys(matches.filter(i => i.epic === "No epic"))}. Unassigned — ${keys(matches.filter(i => i.owner === "Unassigned"))}. Unestimated — ${keys(matches.filter(i => i.points === null))}.`
+    : report.length ? "Unfinished work in " + report.join(" · ") + "." : "No unfinished work.");
+}
+function move(index, focus = true) {
+  const rows = $("rows").rows;
+  cursor = Math.max(0, Math.min(rows.length - 1, index));
+  Array.from(rows).forEach((row, i) => {
+    row.classList.toggle("selected", i === cursor);
+    row.tabIndex = i === cursor && !row.querySelector("button") ? 0 : -1;
+  });
+  if (focus && rows.length) (rows[cursor].querySelector("button") || rows[cursor]).focus();
+}
+function toggle(group) {
+  const header = Array.from($("rows").rows).find(row => row.dataset.group === group);
+  cursor = header.sectionRowIndex;
+  if (folded.has(group)) folded.delete(group);
+  else folded.add(group);
+  render();
+  move(cursor);
+}
+function render() {
+  const field = $("group").value;
+  const terms = $("filter").value.trim().toLowerCase().split(/\s+/);
+  matches = sprint.filter(i => terms.every(t => [i.key, i.summary, i.owner].join(" ").toLowerCase().includes(t)));
+  const groups = field === "status" ? workflow : [...new Set(matches.map(i => i[field]))];
+  $("summary").textContent = (pointsMode ? "Story points" : "Issues") + " · " + progressText(matches, sprint);
+  $("missing").textContent = matches.filter(i => i.points === null).length + " unestimated";
+  $("empty").hidden = matches.length > 0;
+  $("csv").disabled = !matches.length;
+  $("rows").replaceChildren();
+  for (const group of groups) {
+    const visible = matches.filter(i => i[field] === group);
+    if (!visible.length) continue;
+    const all = sprint.filter(i => i[field] === group);
+    const closed = folded.has(group);
+    const header = $("rows").insertRow();
+    header.className = "group";
+    header.dataset.group = group;
+    const cell = header.insertCell();
+    cell.colSpan = 5;
+    // Only the fixed sample records supply markup. Filter text stays in the input.
+    cell.innerHTML = `<button class="fold" aria-expanded="${!closed}">${closed ? "▸" : "▾"} ${group}
+      <progress aria-label="Visible progress" value="${total(visible.filter(done))}" max="${total(visible) || 1}"></progress>
+      <small>${progressText(visible, all)}</small></button>`;
+    const button = cell.firstElementChild;
+    button.onfocus = () => move(header.sectionRowIndex, false);
+    button.onclick = () => toggle(group);
+    if (closed) continue;
+    for (const issue of visible) {
+      const row = $("rows").insertRow();
+      row.dataset.group = group;
+      row.innerHTML = `<td class="key">${issue.key}</td><td>${issue.summary}</td><td>${issue.owner}</td>
+        <td class="${done(issue) ? "good" : ""}">${issue.status}</td><td>${issue.points ?? "—"}</td>`;
+      row.onclick = () => move(row.sectionRowIndex);
+    }
+  }
+  move(cursor, false);
+  preview();
+}
+$("filter").oninput = () => { cursor = 0; folded.clear(); render(); };
+$("group").onchange = () => { cursor = 0; folded.clear(); render(); };
+$("units").onclick = event => {
+  if (event.target.tagName !== "BUTTON") return;
+  choose(event.target);
+  pointsMode = event.target === $("units").lastElementChild;
+  render();
+};
+document.addEventListener("keydown", event => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.target === $("filter")) {
+    if (event.key === "Escape" || event.key === "Enter") {
+      event.preventDefault();
+      $("filter").blur();
+      move(0);
+    }
+    return;
+  }
+  if (event.target.tagName === "SELECT" && !["j","k","e","/"].includes(event.key)) return;
+  if (["j","k","e"].includes(event.key)) event.preventDefault();
+  if (event.key === "/") {
+    event.preventDefault();
+    $("filter").focus();
+    $("filter").select();
+  }
+  if (!matches.length) return;
+  if (event.key === "j" || event.key === "k") move(cursor + (event.key === "j" ? 1 : -1));
+  if (event.key === "e" && !event.repeat) toggle($("rows").rows[cursor].dataset.group);
+});
+$("csv").onclick = () => {
+  const rows = [["Key","Summary","Epic","Assignee","Status","Story Points"],
+    ...matches.map(i => [i.key,i.summary,i.epic,i.owner,i.status,i.points])];
+  const quote = value => '"' + String(value ?? "").replaceAll('"','""') + '"';
+  const csv = rows.map(row => row.map(quote).join(",")).join("\r\n") + "\r\n";
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+  link.download = "atlas-sprint-24.csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+render();
+
+</script>
+</body>
+</html>

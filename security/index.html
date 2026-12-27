@@ -1,19 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security Policy — URSACORP LLC</title>
-<meta name="description" content="Partner Security Policy for URSACORP LLC: how we handle security issues and incidents, how we manage vulnerabilities, and the security controls behind our Atlassian Marketplace apps.">
+<title>Security Policy · URSACORP</title>
+<meta name="description" content="How we handle security reports, manage vulnerabilities and protect Jira data across our four Forge apps.">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<p class="crumb"><a href="/">URSACORP Apps</a> &rsaquo; Security Policy</p>
-
-<h1>Security Policy</h1>
-<p class="lede">How URSACORP LLC handles security issues and incidents, manages vulnerabilities,
-and secures the apps it publishes on the Atlassian Marketplace.</p>
-
+<header class="mast"><div class="bound">
+<a class="wordmark" href="/"><svg width="33" height="35" viewBox="0 0 32 34" aria-hidden="true"><path fill="#1662ef" d="M1 2l8 4v14l7 4 7-4V6l8-4v22l-15 9-15-9z"/><path fill="#65a5ff" d="M12 0l8 4v13l-4 2-4-2z"/></svg>URSACORP</a>
+<nav aria-label="Main"><a href="/#apps">Jira apps</a><a href="/forge-migration/">Forge migration</a><a href="/security/">Security</a><a class="contact" href="mailto:support@ursacorp.org">Contact us ↗</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="bound">
+<p class="eyebrow">URSACORP LLC · Updated 27 December 2026</p>
+<h1 class="actions">Security Policy</h1>
+<p class="lede">How we handle security reports, manage vulnerabilities and protect Jira data across our four Forge apps.</p>
+<a class="btn primary" href="mailto:security@ursacorp.org">Report a vulnerability ↗</a>
+</div></div>
+<div class="bound doc">
+<article class="copy">
 <p>This is the Partner Security Policy for <strong>URSACORP LLC</strong>, covering the four
 apps we publish for Jira Cloud: <a href="/issue-aging-chart/">Issue Aging Chart</a>,
 <a href="/epic-lens/">Epic Lens</a>, <a href="/sprint-countdown/">Sprint Countdown</a> and
@@ -24,7 +32,7 @@ in our <a href="https://privacy.ursacorp.org/#atlassian">privacy policy</a>.</p>
 not an aspirational programme. Where we do not hold a certification or run a control, we say so
 rather than leaving it vague.</p>
 
-<h2>Reporting a vulnerability</h2>
+<h2 id="reporting-a-vulnerability">Reporting a vulnerability</h2>
 
 <p>Email <a href="mailto:security@ursacorp.org">security@ursacorp.org</a>. This address is
 monitored and security reports are prioritised over all other correspondence.</p>
@@ -46,7 +54,7 @@ a vulnerability to us in good faith, who stays within their own Jira site or a t
 control, who does not access, modify or destroy other people's data, and who gives us a
 reasonable chance to fix the issue before disclosing it publicly.</p>
 
-<h2>Handling security issues and incidents</h2>
+<h2 id="handling-security-issues-and-incidents">Handling security issues and incidents</h2>
 
 <p>We treat all of the following as security incidents, whether we find them ourselves or they
 are reported by a customer, a researcher or Atlassian:</p>
@@ -96,7 +104,7 @@ is being done comes first.</li>
 cannot recur silently.</li>
 </ol>
 
-<h2>Vulnerability management</h2>
+<h2 id="vulnerability-management">Vulnerability management</h2>
 
 <p>The apps use Atlassian Forge and Jira APIs without a separate URSACORP service receiving
 Jira content. They hold no customer credentials and use no app database. We review both our own
@@ -124,7 +132,7 @@ export. We describe this accurately rather than call it peer review.</li>
 <p>We do not currently run automated SAST or DAST tooling, and we do not employ external
 penetration testers. We would rather state that plainly than imply coverage we do not have.</p>
 
-<h2>Security controls</h2>
+<h2 id="security-controls">Security controls</h2>
 
 <h3>Architecture</h3>
 <ul>
@@ -133,8 +141,8 @@ Forge</a> to host their interfaces. The interface runs in the viewer's browser a
 through Atlassian's APIs. It does not send Jira content to a URSACORP backend.</li>
 <li>The app manifests declare no external egress permissions or remote services. This is a
 restriction on app traffic, not a claim that users cannot download or share their own exports.</li>
-<li>The apps use no Forge Storage or app database. Report data is held in browser memory;
-small display preferences and optional user-saved billing rate-card presets (in Worklog Pivot,
+<li>The apps use no Forge Storage or app database. Interactive report data is held in browser memory.
+Small display preferences and optional user-saved billing rate-card presets (in Worklog Pivot,
 scoped per site and account and never containing worklogs or invoices) can remain in local storage,
 and downloaded CSV files remain on the user's device until the user removes them. Dashboard gadget
 settings are saved in Jira's gadget configuration, not Forge Storage. Jira's own records remain
@@ -147,9 +155,9 @@ Worklog Pivot 3.3.0 also includes three read-only Forge Rovo agent <code>GET</co
 inside Atlassian's Forge Node.js runtime via <code>asUser().requestJira()</code> with the same
 <code>read:jira-work</code> scope, active Forge license checks, and zero external egress.</li>
 </ul>
-<p class="note" data-release-status="production-deployed">Architecture reviewed 2026-12-26.
-Worklog Pivot 3.3.0 (browser project page plus read-only Forge Rovo <code>GET</code> actions) and
-Epic Lens 2.2.0 use read-only Jira scopes, no external egress, and no vendor backend.</p>
+<h3>Read-only Rovo agents</h3>
+<p>Worklog Pivot v3.3.0, Epic Lens v3.1.0, Sprint Countdown v3.1.0 and Issue Aging Chart v2.3.0 include read-only Rovo features for sites with Rovo enabled. Agent actions run in Forge as the viewer. They use each app’s existing Jira scopes and cannot write to Jira. The four apps participate in Runs on Atlassian.</p>
+<p>The public demos use fictional data. The prompt previews compute sample answers locally without connecting to Jira or Rovo.</p>
 
 <h3>Least privilege</h3>
 <ul>
@@ -193,7 +201,7 @@ updates, and Gatekeeper, XProtect and System Integrity Protection enabled.</li>
 <li>Credentials capable of publishing are rotated immediately on any suspicion of compromise.</li>
 </ul>
 
-<h2>Compliance posture</h2>
+<h2 id="compliance-posture">Compliance posture</h2>
 <p>We hold no SOC 2, ISO 27001 or comparable certification, and we have not completed a CAIQ.
 For a company of this size those would be documents rather than assurance, and we would rather
 be accurate about that. What does apply:</p>
@@ -205,7 +213,7 @@ Operational metadata and messages sent to support are described in the privacy p
 technical description makes no additional claim about legal roles or compliance certification.</li>
 </ul>
 
-<h2>Contact and review</h2>
+<h2 id="contact-and-review">Contact and review</h2>
 <ul>
 <li>Security reports and questions: <a href="mailto:security@ursacorp.org">security@ursacorp.org</a></li>
 <li>General support: <a href="mailto:support@ursacorp.org">support@ursacorp.org</a></li>
@@ -213,9 +221,26 @@ technical description makes no additional claim about legal roles or compliance 
 <a href="https://ecosystem.atlassian.net/">ecosystem.atlassian.net</a>.</li>
 </ul>
 <p>This policy is reviewed at least annually, and after any incident of high severity or above.</p>
-
-<footer>URSACORP LLC &middot; Yerevan, Armenia &middot; Last updated 26 December 2026 &middot;
-<a href="/">Documentation</a> &middot;
-<a href="https://privacy.ursacorp.org/#atlassian">Privacy policy</a></footer>
+</article>
+<nav class="side" aria-label="On this page">
+<strong>On this page</strong>
+<a href="#reporting-a-vulnerability">Reporting a vulnerability</a>
+<a href="#handling-security-issues-and-incidents">Handling security issues and incidents</a>
+<a href="#vulnerability-management">Vulnerability management</a>
+<a href="#security-controls">Security controls</a>
+<a href="#compliance-posture">Compliance posture</a>
+<a href="#contact-and-review">Contact and review</a>
+</nav>
+</div>
+</main>
+<footer class="bound site-foot">
+<nav aria-label="App guides"><a href="/worklog-pivot/">Worklog Pivot</a>
+<a href="/epic-lens/">Epic Lens</a>
+<a href="/sprint-countdown/">Sprint Countdown</a>
+<a href="/issue-aging-chart/">Issue Aging Chart</a></nav>
+<nav aria-label="Company"><span>URSACORP LLC · Yerevan, Armenia</span>
+<a href="/forge-migration/">Forge migration</a><a href="/security/">Security</a>
+<a href="https://privacy.ursacorp.org/#atlassian">Privacy</a><a href="mailto:support@ursacorp.org">Support</a></nav>
+</footer>
 </body>
 </html>

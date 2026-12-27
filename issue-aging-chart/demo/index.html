@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue Aging Chart playground · URSACORP</title>
+<meta name="description" content="Atlas · Select a dot or table row to trace its age back to the first transition into In Progress.">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  --ink:#152b4b; --muted:#536582; --blue:#1057ca; --line:#dbe3ef; --border:#bccbdf;
+  --card:#fff; --page:#f5f8fc; --tint:#e9f2ff; --green:#057453; --amber:#955409; --red:#b33824;
+}
+@media(prefers-color-scheme:dark) {
+  :root {
+    --ink:#ebf2ff; --muted:#b1c2de; --blue:#8cbcff; --line:#33435e; --border:#495e7c;
+    --card:#19243a; --page:#101929; --tint:#223e62; --green:#64dfba; --amber:#ffc774; --red:#ff9d87;
+  }
+}
+* { box-sizing:border-box }
+body { background:var(--page); color:var(--ink); margin:0; font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-variant-numeric:tabular-nums }
+a { color:var(--blue); text-decoration:none; font-weight:600 }
+a:hover { text-decoration:underline }
+header { background:var(--card); border-bottom:1px solid var(--line) }
+.bound { width:min(1160px,94%); margin:auto }
+.row,nav,.brand,.prompts { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+.row { justify-content:space-between }
+header .row { padding:14px 0 }
+nav { gap:20px }
+.brand { font-size:19px; letter-spacing:-.03em; color:var(--ink) }
+.app-icon { width:34px }
+h1,h2,h3,p,dl,dd { margin:0 }
+h1,h2,h3 { letter-spacing:-.03em; line-height:1.25 }
+h1 { font-size:clamp(26px,3vw,34px) }
+h2 { font-size:18px }
+h3 { font-size:16px }
+.title { margin:26px 0 6px }
+.muted,small,.sample,footer { color:var(--muted) }
+.sample,small { font-size:13px }
+.sample::before { content:""; display:inline-block; width:7px; height:7px; margin:0 7px 1px 0; border-radius:50%; background:#0a9978 }
+button,select,input,.cta { font:inherit; padding:8px 12px; border:1px solid var(--border); border-radius:7px; color:inherit; background:var(--card); min-width:0; max-width:100% }
+button,select,.cta { cursor:pointer; font-weight:600 }
+.cta { background:#135cda; color:white; border-color:#135cda }
+.cta:hover { background:#084ab8; text-decoration:none }
+button:enabled:hover,select:hover,tbody tr:hover { background:var(--page) }
+button:disabled { opacity:.5; cursor:default }
+:focus-visible { outline:2px solid var(--blue); outline-offset:2px }
+button[aria-pressed=true],button[aria-pressed=true]:hover { background:var(--tint); color:var(--blue); border-color:var(--blue) }
+.segment { display:inline-flex; flex-wrap:wrap; gap:4px }
+label,.control { display:grid; gap:5px; font-weight:600; font-size:13px }
+input { font-weight:400 }
+.tools { margin:18px 0; align-items:end; justify-content:start; gap:12px 22px }
+.panel { padding:20px; background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:0 1px 3px #0b21460a; min-width:0 }
+.panel+.panel,.layout+.panel { margin-top:16px }
+.layout { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(315px,1fr); gap:16px }
+.layout>.panel { margin:0 }
+.scroll { overflow:auto; margin-top:14px }
+table { border-collapse:collapse; width:100%; text-align:left; white-space:nowrap; font-size:13px }
+th,td { padding:7px 10px; border-bottom:1px solid var(--line) }
+th { font-weight:600; color:var(--muted); background:var(--page) }
+tbody tr { cursor:pointer }
+tbody tr.selected { background:var(--tint); box-shadow:inset 3px 0 var(--blue) }
+.key { color:var(--blue); font-weight:600 }
+.tag { font-size:12px; font-weight:600; background:var(--page); border-radius:6px; padding:4px 8px; display:inline-block }
+.good { color:var(--green) }
+.warn { color:var(--amber) }
+.bad { color:var(--red) }
+progress { accent-color:var(--blue); height:12px; vertical-align:middle }
+.rovo { margin:16px 0 }
+.rovo h2::before { content:"✦"; color:#9863ea; margin-right:8px }
+.prompts { margin:14px 0 10px; gap:8px }
+.prompts button { text-align:left; font-size:13px }
+#answer { background:var(--page); border-radius:8px; padding:12px 14px }
+footer.row { padding:10px 0 30px; font-size:13px }
+@media(max-width:810px) {
+  .layout { grid-template-columns:1fr }
+  .bound { width:92% }
+  .panel { padding:14px }
+  .row { gap:8px }
+  nav { gap:12px; font-size:13px }
+  .tools { gap:10px 14px }
+  button,select,input,.cta { padding:8px 10px }
+  .title { margin-top:20px }
+}
+#plot { display:block; width:100%;  color:var(--muted); font-size:13px }
+#plot [role=button] { cursor:pointer }
+#plot [aria-pressed=true],#plot [role=button]:hover { stroke:var(--ink); stroke-width:2.5 }
+#plot text { fill:currentColor }
+#plot .guide { stroke:var(--muted); stroke-dasharray:5 5; opacity:.65 }
+#plot .lane { fill:var(--page) }
+#plot .dot { fill:var(--blue) }
+#plot .aging { fill:#e68b19 }
+#plot .old { fill:#df503a }
+.legend { justify-content:start; font-size:13px }
+.legend span::before { content:"●"; margin-right:5px }
+#inspect h3 { margin-top:16px; line-height:1.45 }
+dt { color:var(--muted); font-size:13px; margin-top:12px }
+dd { font-weight:600 }
+#reason { padding:10px; border-radius:8px; background:var(--page); margin-top:12px }
+#list button { padding:2px 5px; border:0; background:none }
+#list td:nth-child(2) { white-space:normal; min-width:155px }
+@media (max-width:600px) {
+  table,tbody { display:block }
+  thead { display:none }
+  #list tr { display:grid; grid-template-columns:auto 1fr auto; padding:6px; border-bottom:1px solid var(--line) }
+  #list tr td { padding:3px; white-space:normal; border:0; min-width:0 }
+  #list td:nth-child(2) { grid-column:2/4 }
+  #list td:last-child { grid-column:1/4; font-weight:600 }
+}
+</style>
+</head>
+<body>
+<header><div class="bound row">
+  <a class="brand" href="../"><svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#d05a21"/><g transform="translate(4 4)" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 4v16h17"/><path d="M9 15h.01M11 9h.01M16 12h.01M19 5h.01" stroke-width="3.6"/></g></svg>Issue Aging Chart</a>
+  <nav aria-label="App"><a href="../../">All apps</a><a href="../">Docs</a><a class="cta" href="https://marketplace.atlassian.com/apps/2309205050/issue-aging-chart">Install on Marketplace ↗</a></nav>
+</div></header>
+<main class="bound">
+<div class="title row"><h1>Aging work in progress</h1><span class="sample">Interactive sample data — runs 100% in your browser</span></div>
+<p class="muted">Atlas · Select a dot or table row to trace its age back to the first transition into In Progress.</p>
+<noscript>Enable JavaScript to use this demo.</noscript>
+
+<div class="row tools">
+  <div class="control">Lookback<div id="days" class="segment"><button aria-pressed="false">30 days</button><button aria-pressed="false">60 days</button><button aria-pressed="true">90 days</button></div></div>
+  <label>Issue type<select id="type"><option value="">All types</option><option>Story</option><option>Bug</option><option>Task</option><option>Sub-task</option></select></label>
+  <small>Sample snapshot · 16 Mar 2026, 12:00 UTC</small>
+</div>
+<div class="layout">
+  <section class="panel">
+    <div class="row"><h2>Aging WIP · Days in progress</h2><small id="sample"></small></div>
+    <div class="scroll">
+      <svg id="plot" viewBox="0 0 640 318" role="group" aria-label="Issues by current status and elapsed days"></svg>
+    </div>
+    <div class="row legend"><span class="key">Within range</span><span class="warn">Above p85</span><span class="bad">Above p95</span></div>
+    <small>Dashed lines show completed cycle times for the selected issue type and period.</small>
+  </section>
+  <section class="panel" id="inspect" aria-live="polite">
+    <h2>Auditable Transition Inspector</h2>
+    <h3 id="issue">Selected issue</h3>
+    <dl>
+      <dt>First In-Progress transition (UTC)</dt><dd id="first"></dd>
+      <dt>Elapsed days · DST-safe</dt><dd id="age"></dd>
+      <dt>Baseline sample size</dt><dd id="baseline"></dd>
+    </dl>
+    <p id="reason"></p>
+  </section>
+</div>
+<section class="panel">
+  <div class="row"><h2 id="count">Issues in progress</h2><small>Oldest first · Select an issue to inspect its transition</small></div>
+  <div class="scroll">
+    <table aria-label="Work in progress">
+      <thead><tr><th>Issue</th><th>Summary</th><th>Type</th><th>Status</th><th>Age</th><th>Signal</th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel rovo">
+<div class="row"><h2>Rovo prompt preview</h2><small>Read-only sample answers · No Jira or Rovo connection</small></div>
+<div class="prompts"><button aria-pressed="true">Which issues are aging?</button>
+<button aria-pressed="false">Explain the selected issue</button></div>
+<p id="answer" role="status"></p>
+</section>
+</main>
+<footer class="row bound"><span>Issue Aging Chart · Free · Runs on Atlassian</span><a href="../../forge-migration/">Connect → Forge migration</a></footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let promptIndex = 0;
+function choose(button) {
+  for (const option of button.parentElement.children) {
+    option.setAttribute("aria-pressed", String(option === button));
+  }
+}
+document.querySelectorAll(".prompts button").forEach((button, index) => {
+  button.onclick = () => {
+    choose(button);
+    promptIndex = index;
+    preview();
+  };
+});
+
+const day = 86400000;
+const snapshot = Date.parse("2026-03-16T12:00:00Z");
+const stages = ["In progress","In review","Testing"];
+const issues = [
+  [103,"Handle expired cards","Story",0,"02-26T06:00"],
+  [106,"Add price filter","Story",1,"03-08T12:00"],
+  [119,"Localize receipts","Story",2,"03-13T06:00"],
+  [113,"Fix missing tax line","Bug",1,"03-02T12:00"],
+  [115,"Repair date picker","Bug",0,"03-11T00:00"],
+  [123,"Correct email layout","Bug",2,"03-14T18:00"],
+  [107,"Track empty queries","Task",0,"03-05T12:00"],
+  [117,"Review copy","Task",2,"03-10T06:00"],
+  [126,"Check browser matrix","Task",1,"03-15T00:00"],
+  [121,"Update link labels","Sub-task",1,"03-07T00:00"],
+  [127,"Check spacing","Sub-task",0,"03-14T06:00"],
+  [128,"Add regression test","Sub-task",2,"03-12T12:00"]
+].map(([id,title,type,stage,stamp]) => {
+  const first = "2026-" + stamp + ":00Z";
+  return {key:"ATL-" + id, title, type, stage, first, age:(snapshot-Date.parse(first))/day};
+}).sort((a,b) => b.age-a.age);
+
+// Each six-entry block gives cycle lengths of issues finished in a 30-day window.
+const historyByType = {
+  Story: [3,6,9,11,14,19, 2,4,6,7,10,13, 4,6,7,8,11,16],
+  Bug: [1,2,3,5,7,11, 2,3,5,8,9,14, 1,3,5,6,10,12],
+  Task: [2,4,6,7,10,15, 1,3,4,6,8,10, 3,5,8,10,12,17],
+  "Sub-task": [1,1.5,2,3,4,6, 1,2,3,5,6,8, 1,2,3,4,6,10]
+};
+const completed = Object.entries(historyByType).flatMap(([type, durations]) =>
+  durations.map((cycle, index) => ({type, cycle, finished:snapshot-(index*5+2)*day})));
+const levels = [50,70,85,95];
+let lookback = 90, visible, historySize, selected, guides;
+function percentile(sorted, p) {
+  const at = (sorted.length-1)*p/100;
+  const low = Math.floor(at);
+  return sorted[low]+(sorted[Math.ceil(at)]-sorted[low])*(at-low);
+}
+function signal(issue) {
+  return issue.age > guides[95] ? "Above p95" : issue.age > guides[85] ? "Above p85" : "Within range";
+}
+function reason() {
+  const p = selected.age > guides[95] ? 95 : 85;
+  const flagged = selected.age > guides[p];
+  return `${flagged ? "Flagged" : "Within range"} — the age of ${selected.age} days ${flagged ? "exceeds" : "is at or below"} p${p} (${guides[p].toFixed(2)} days).`;
+}
+function preview() {
+  const flagged = visible.filter(i => i.age > guides[85]);
+  $("answer").textContent = promptIndex ? selected.key + " · " + reason() + " First in progress at " + selected.first + "."
+    : `${flagged.length} of ${visible.length} issues exceed p85 for ${$("type").value || "all types"} over ${lookback} days. `
+      + flagged.map(i => `${i.key} (${i.age}d, ${signal(i)})`).join(" · ");
+}
+function select(issue) {
+  selected = issue;
+  for (const node of document.querySelectorAll("[data-key]")) {
+    const current = node.dataset.key === issue.key;
+    if (node.tagName === "TR") node.classList.toggle("selected",current);
+    else node.setAttribute("aria-pressed",String(current));
+  }
+  $("issue").textContent = `${issue.key} · ${issue.title} — ${stages[issue.stage]}`;
+  $("first").textContent = issue.first;
+  $("age").textContent = `${issue.age * 24} UTC hours ÷ 24 = ${issue.age} days`;
+  $("baseline").textContent = `${historySize} completed · ${$("type").value || "All types"} · ${lookback} days`;
+  $("reason").textContent = reason();
+  preview();
+}
+const narrow = matchMedia("(max-width: 560px)");
+narrow.addEventListener("change", draw);
+function draw() {
+  const type = $("type").value;
+  const include = issue => !type || issue.type === type;
+  visible = issues.filter(include);
+  const baseline = completed.filter(include).filter(i => snapshot-i.finished <= lookback*day)
+    .map(i => i.cycle).sort((a,b) => a-b);
+  historySize = baseline.length;
+  guides = Object.fromEntries(levels.map(p => [p,percentile(baseline,p)]));
+  $("sample").textContent = `${historySize} completed · ${lookback} days`;
+  $("count").textContent = visible.length + " issues in progress";
+  const max = Math.ceil(Math.max(guides[95], visible[0].age)/4)*4;
+  const y = age => 278-age*252/max;
+  const laneWidth = narrow.matches ? 92 : 162;
+  const left = narrow.matches ? 25 : 38;
+  const right = left + 3 * laneWidth - 4;
+  $("plot").setAttribute("viewBox", `0 0 ${right + 115} 318`);
+  let chart = stages.map((name,i) => `<rect class="lane" x="${left+i*laneWidth}" y="12" width="${laneWidth-4}" height="266" rx="5"/>
+    <text x="${left+(i+0.5)*laneWidth-2}" y="302" text-anchor="middle">${name}</text>`).join("");
+  for (let age=0; age<=max; age+=max/4) {
+    chart += `<text x="${left-6}" y="${y(age)+4}" text-anchor="end">${age}</text>`;
+  }
+  let previous = -10;
+  for (const p of levels.slice().reverse()) {
+    const at = y(guides[p]);
+    const label = Math.max(at,previous+19);
+    chart += `<line class="guide" x1="${left}" y1="${at}" x2="${right}" y2="${at}"/>
+      <path d="M${right} ${at} L${right+13} ${label}" stroke="currentColor" fill="none"/>
+      <text x="${right+17}" y="${label+4}">p${p} · ${guides[p].toFixed(2)}d</text>`;
+    previous = label;
+  }
+  $("list").replaceChildren();
+  for (const issue of visible) {
+    const lane = visible.filter(i => i.stage === issue.stage);
+    const x = left+(issue.stage+0.5)*laneWidth-2+(lane.indexOf(issue)-(lane.length-1)/2)*(narrow.matches ? 21 : 31);
+    const desc = `${issue.key} · ${issue.title} · ${issue.age} days · ${signal(issue)}`;
+    const cls = issue.age > guides[95] ? "old" : issue.age > guides[85] ? "aging" : "dot";
+    chart += `<circle role="button" tabindex="0" aria-label="${desc}" class="${cls}" data-key="${issue.key}"
+      cx="${x}" cy="${y(issue.age)}" r="9"><title>${desc}</title></circle>`;
+    const row = $("list").insertRow();
+    row.dataset.key = issue.key;
+    row.innerHTML = `<td><button class="key" data-key="${issue.key}">${issue.key}</button></td><td>${issue.title}</td>
+      <td>${issue.type}</td><td>${stages[issue.stage]}</td><td>${issue.age}d</td>
+      <td class="${cls === "old" ? "bad" : cls === "aging" ? "warn" : ""}">${signal(issue)}</td>`;
+    row.onclick = () => select(issue);
+  }
+  $("plot").innerHTML = chart;
+  $("plot").querySelectorAll("circle").forEach((dot,index) => {
+    dot.onclick = () => select(visible[index]);
+    dot.onkeydown = event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        select(visible[index]);
+      }
+    };
+  });
+  select(visible.includes(selected) ? selected : visible[0]);
+}
+$("type").onchange = draw;
+$("days").onclick = event => {
+  if (event.target.tagName !== "BUTTON") return;
+  choose(event.target);
+  lookback = parseInt(event.target.textContent,10);
+  draw();
+};
+draw();
+
+</script>
+</body>
+</html>

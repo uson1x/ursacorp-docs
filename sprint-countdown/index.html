@@ -1,27 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sprint Countdown — Documentation</title>
-<meta name="description" content="How Sprint Countdown works, how to add it to a Jira dashboard, its custom date mode, and how to verify it.">
+<title>Sprint Countdown — Documentation · URSACORP</title>
+<meta name="description" content="Track time left in a sprint or until a custom deadline. Account for weekends and holidays and see which issues are still open.">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<p class="crumb"><a href="/">URSACORP Apps</a> / Sprint Countdown</p>
-<h1>Sprint Countdown</h1>
-<p class="lede">A Jira dashboard gadget showing a large, glanceable countdown to the end of the
-active sprint on a board you choose, or to any date you set yourself.</p>
+<header class="mast"><div class="bound">
+<a class="wordmark" href="/"><svg width="33" height="35" viewBox="0 0 32 34" aria-hidden="true"><path fill="#1662ef" d="M1 2l8 4v14l7 4 7-4V6l8-4v22l-15 9-15-9z"/><path fill="#65a5ff" d="M12 0l8 4v13l-4 2-4-2z"/></svg>URSACORP</a>
+<nav aria-label="Main"><a href="/#apps">Jira apps</a><a href="/forge-migration/">Forge migration</a><a href="/security/">Security</a><a class="contact" href="mailto:support@ursacorp.org">Contact us ↗</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="bound">
+<p class="eyebrow">Jira Cloud · Dashboard gadget · v3.1.0 guide</p>
+<h1 class="actions"><svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#007f78"/><g transform="translate(4 4)" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 4V2m6 6 2-2m-8 4v4l3 2"/></g></svg>Sprint Countdown</h1>
+<p class="lede">Track time left in a sprint or until a custom deadline. Account for weekends and holidays and see which issues are still open.</p>
+<div class="actions">
+<a class="btn primary" href="/sprint-countdown/demo/">Try live interactive demo →</a>
+<a class="btn" href="https://marketplace.atlassian.com/apps/4016900918/sprint-countdown">Install on Marketplace ↗</a>
+</div>
+<div class="tags"><span>Free up to 10 users</span><span>Runs on Atlassian</span><span>Read-only Rovo agent</span></div>
+</div></div>
+<div class="bound doc">
+<article class="copy">
+<h2 id="working-days-and-rovo-v3-1-0">Working days and Rovo · v3.1.0</h2>
+<p>Choose <strong>Calendar</strong> for elapsed wall-clock time or <strong>Working Days</strong> to exclude weekends and holidays. Enter each holiday as <code>YYYY-MM-DD</code>. A holiday that falls on a weekend counts only once.</p>
+<p>When sprints run in parallel, check the selected sprint name and switch to the one you want to review. Compare the unfinished issues with the time remaining. The freshness indicator shows when the sprint data was updated. The local clock keeps ticking between refreshes.</p>
+<h3>Read-only Rovo agent</h3>
+<p>With Rovo enabled, ask how much time remains in a named sprint or which issues are unfinished. The agent works within your Jira permissions and cannot move a deadline or close a sprint.</p>
+<p class="note">These controls and Rovo features are for v3.1.0. Check the version available for your site on the <a href="https://marketplace.atlassian.com/apps/4016900918/sprint-countdown">Marketplace listing</a>. The demo uses local sample answers.</p>
 
-<h2>How it works</h2>
+<h2 id="how-it-works">How it works</h2>
 <p>Add the gadget to any dashboard and point it at a Scrum board. It shows the sprint name, a
 large days / hours / minutes countdown, an elapsed-time bar, and a done-versus-total issue
 count.</p>
-<p>The important detail is what it stores. It stores <strong>a board, not a sprint id</strong>,
+<p>The important detail is what it stores. It follows <strong>your selected board</strong>,
 and resolves the active sprint fresh on every refresh, so nobody has to re-point it every two
-weeks. If a board is running parallel sprints, it counts down the one ending soonest.</p>
+weeks. If a board is running parallel sprints, the earliest ending sprint is the default.</p>
 <p>The clock ticks every second in your browser, while Jira itself is re-read every 15 minutes.
-A wall of dashboards therefore costs almost nothing in API traffic.</p>
+The display can therefore change between Jira refreshes.</p>
 <p>Past the target the gadget flips to an overdue state, in red, with a flag. It never freezes
 at zero and it never shows a negative number.</p>
 
@@ -30,12 +50,12 @@ at zero and it never shows a negative number.</p>
 cutover, an audit or any deadline. An optional start date gives the elapsed bar something to
 measure from.</p>
 
-<h2>Key features</h2>
+<h2 id="key-features">Key features</h2>
 <ul>
   <li>Large days / hours / minutes countdown, readable across a room.</li>
   <li>Follows whichever sprint is currently active on the chosen board, with no re-configuration
       between sprints.</li>
-  <li>Picks the soonest-ending sprint when a board runs parallel sprints.</li>
+  <li>Lets you review parallel sprints on the same board.</li>
   <li>Elapsed-time progress bar and a done-versus-total issue count for the sprint.</li>
   <li>Custom date mode with an optional start date.</li>
   <li>Explicit overdue state rather than a frozen or negative clock.</li>
@@ -43,7 +63,7 @@ measure from.</p>
   <li>Read-only, runs as the viewer, makes no external network calls.</li>
 </ul>
 
-<h2>Setup</h2>
+<h2 id="setup">Setup</h2>
 <ol>
   <li>Install the app from the Marketplace. This needs Jira administrator rights.</li>
   <li>In Jira go to <strong>Dashboards</strong> and open or create a dashboard.</li>
@@ -56,7 +76,7 @@ measure from.</p>
 <p>To use custom date mode instead, switch the mode in the same configuration view, set the
 target date and time, optionally set a start date, give it a name, and save.</p>
 
-<h2>Verifying that it works</h2>
+<h2 id="verifying-that-it-works">Verifying that it works</h2>
 
 <h3>What you need on the site first</h3>
 <ul>
@@ -79,6 +99,7 @@ target date and time, optionally set a start date, give it a name, and save.</p>
   <li><strong>Check that it follows the sprint.</strong> Complete the sprint and start a new one
       on the same board, then refresh the gadget. It should pick up the new sprint on its own,
       with no reconfiguration.</li>
+  <li><strong>Check working days.</strong> Add a weekday holiday inside the countdown. Working time should fall while the calendar deadline stays fixed.</li>
   <li><strong>Check the overdue state.</strong> Switch the gadget to custom date mode and set a
       target in the past. It should show an overdue state in red with a flag, and must not show a
       negative number or freeze at zero.</li>
@@ -89,7 +110,7 @@ target date and time, optionally set a start date, give it a name, and save.</p>
       sprint. It should say so plainly rather than showing a broken or blank widget.</li>
 </ol>
 
-<h2>Permissions</h2>
+<h2 id="permissions">Permissions</h2>
 <p>Five permissions, all read-only. The app requests no write permission. Every call runs as the
 signed-in viewer, so nobody sees a board or issue they could not already open in Jira.</p>
 <div class="wrap">
@@ -100,26 +121,40 @@ signed-in viewer, so nobody sees a board or issue they could not already open in
   <tr><td><code>read:sprint:jira-software</code></td>
       <td>Find the active sprint on that board and read its end date.</td></tr>
   <tr><td><code>read:issue-details:jira</code><br><code>read:jql:jira</code></td>
-      <td>Count how many issues in the sprint are done versus the total, for the progress
-          figure.</td></tr>
+      <td>Read the sprint issue counts and the unfinished work list.</td></tr>
 </table>
 </div>
 <p class="note">Granular permissions are used rather than the older <code>read:jira-work</code>
 because the Jira Software agile endpoints reject <code>read:jira-work</code>, and Forge does not
 permit mixing classic and granular permissions in one app.</p>
 
-<h2>Data handling</h2>
-<p>No data leaves your Atlassian site. The manifest declares no external permissions and the
-source contains no outbound network call, so the app is eligible for Atlassian's
-<a href="https://go.atlassian.com/runs-on-atlassian">Runs on Atlassian</a> programme. The app
-stores nothing beyond the gadget's own configuration, which is the board or the custom date you
-chose. Full detail is in the <a href="https://privacy.ursacorp.org/#atlassian">privacy
-policy</a>.</p>
+<h2 id="data-handling">Data handling</h2>
+<p>Jira saves gadget settings in the dashboard configuration. The gadget reads Jira through the Forge bridge. The optional Rovo actions run in Forge as the viewer using the same read-only permissions. The app has no vendor backend, external egress or analytics. See the <a href="https://privacy.ursacorp.org/#atlassian">privacy policy</a>.</p>
 
-<h2>Support</h2>
+<h2 id="support">Support</h2>
 <p><a href="mailto:support@ursacorp.org">support@ursacorp.org</a></p>
-
-<footer>URSACORP LLC &middot; Yerevan, Armenia &middot;
-<a href="https://privacy.ursacorp.org/#atlassian">Privacy policy</a></footer>
+</article>
+<nav class="side" aria-label="On this page">
+<strong>On this page</strong>
+<a href="#working-days-and-rovo-v3-1-0">Working days and Rovo · v3.1.0</a>
+<a href="#how-it-works">How it works</a>
+<a href="#key-features">Key features</a>
+<a href="#setup">Setup</a>
+<a href="#verifying-that-it-works">Verifying that it works</a>
+<a href="#permissions">Permissions</a>
+<a href="#data-handling">Data handling</a>
+<a href="#support">Support</a>
+</nav>
+</div>
+</main>
+<footer class="bound site-foot">
+<nav aria-label="App guides"><a href="/worklog-pivot/">Worklog Pivot</a>
+<a href="/epic-lens/">Epic Lens</a>
+<a href="/sprint-countdown/">Sprint Countdown</a>
+<a href="/issue-aging-chart/">Issue Aging Chart</a></nav>
+<nav aria-label="Company"><span>URSACORP LLC · Yerevan, Armenia</span>
+<a href="/forge-migration/">Forge migration</a><a href="/security/">Security</a>
+<a href="https://privacy.ursacorp.org/#atlassian">Privacy</a><a href="mailto:support@ursacorp.org">Support</a></nav>
+</footer>
 </body>
 </html>

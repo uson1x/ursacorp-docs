@@ -18,7 +18,10 @@ picker icons in apps that are under review.
 ## Layout
 
 ```
-index.html                    hub, linking all four apps
+index.html                    portfolio and browser demos
+forge-migration/index.html    Connect to Forge assessment and pilot
+security/index.html           security policy
+<app>/demo/index.html         fictional interactive sample data
 issue-aging-chart/index.html
 epic-lens/index.html
 sprint-countdown/index.html
@@ -26,6 +29,20 @@ worklog-pivot/index.html
 style.css                     shared, theme-aware
 CNAME                         docs.ursacorp.org
 ```
+
+## Local verification
+
+The published site needs no build step or external runtime libraries. The Epic Lens,
+Sprint Countdown and Issue Aging Chart demos each run from a single HTML file.
+The Worklog Pivot playground also uses local CSS and JavaScript.
+
+- Run `node scripts/verify-site.mjs` with Node 22.17+ and a locally available
+  `parse5` package for HTML parsing, internal links, fragment targets, script
+  syntax and resource checks. The validator is a development tool only.
+- Run `node scripts/verify-playground.mjs --browser-only` with Node 22.17+ and
+  local Chromium for Worklog Pivot UI and download tests. Set `PLAYGROUND_QA`
+  to a PNG path to keep the screenshot. The default full suite additionally
+  requires the production pivot library.
 
 ## DNS
 
